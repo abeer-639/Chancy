@@ -1,0 +1,322 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens. Three brand colors (--stormy-teal, --mint-leaf, --royal-gold);
+   the light theme is the default and `.dark` on <html> switches to the dark one.
+   Token names (obsidian = background, ink = text, aurora = primary, nebula = secondary,
+   ember = destructive) are kept so every component works in both themes unchanged.
+   ------------------------------------------------------------------ */
+:root {
+  --stormy-teal: #156064ff;
+  --mint-leaf: #00c49aff;
+  --royal-gold: #f8e16cff;
+
+  --radius: 0.875rem;
+
+  /* Layering: the page is the lowest layer, cards sit slightly lighter on top of it, popovers and dialogs above both. */
+  /* light theme */
+  --obsidian: color-mix(in oklab, var(--stormy-teal) 8%, white); /* background (layer 0) */
+  --ink: color-mix(in oklab, var(--stormy-teal) 55%, black); /* text */
+  --aurora: var(--stormy-teal); /* primary */
+  --nebula: color-mix(in oklab, var(--mint-leaf) 30%, var(--stormy-teal)); /* secondary (text-safe mint) */
+  --ember: #b91c36; /* destructive / rejected */
+  --gold: var(--royal-gold); /* highlights: selection, ratings */
+
+  /* derived surfaces */
+  --surface: color-mix(in oklab, var(--obsidian) 94%, var(--ink));
+  --surface-raised: white;
+  --line: color-mix(in oklab, var(--ink) 14%, transparent);
+  --muted-ink: color-mix(in oklab, var(--ink) 74%, var(--obsidian));
+
+  /* depth helpers used by the surface utilities below */
+  --glass-top: rgb(255 255 255 / 0.96); /* cards (layer 1) */
+  --glass-bottom: rgb(255 255 255 / 0.82);
+  --glass-hi: rgb(255 255 255 / 1);
+  --glass-lo: color-mix(in oklab, var(--stormy-teal) 7%, transparent);
+  --glass-drop: 0 10px 30px -14px color-mix(in oklab, var(--stormy-teal) 38%, transparent);
+  --lift-drop: 0 18px 36px -16px color-mix(in oklab, var(--stormy-teal) 42%, transparent);
+  --well-bg: color-mix(in oklab, var(--stormy-teal) 5%, white);
+  --well-shadow: inset 0 1px 3px color-mix(in oklab, var(--stormy-teal) 22%, transparent);
+  --well-edge: color-mix(in oklab, white 70%, transparent);
+  --key-glow: 45%;
+  --text-glow: none;
+  --wash-a: 9%;
+  --wash-b: 7%;
+  --selection: 55%;
+
+  /* shadcn/ui contract */
+  --background: var(--obsidian);
+  --foreground: var(--ink);
+  --card: color-mix(in oklab, white 70%, transparent);
+  --card-foreground: var(--ink);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--ink);
+  --primary: var(--aurora);
+  --primary-foreground: var(--obsidian);
+  --secondary: color-mix(in oklab, var(--ink) 7%, transparent);
+  --secondary-foreground: var(--ink);
+  --muted: color-mix(in oklab, var(--ink) 6%, transparent);
+  --muted-foreground: var(--muted-ink);
+  --accent: color-mix(in oklab, var(--aurora) 10%, transparent);
+  --accent-foreground: var(--ink);
+  --destructive: var(--ember);
+  --border: var(--line);
+  --input: color-mix(in oklab, var(--ink) 22%, transparent);
+  --ring: var(--aurora);
+}
+
+.dark {
+  --obsidian: color-mix(in oklab, var(--stormy-teal) 30%, black); /* background (layer 0) */
+  --ink: color-mix(in oklab, var(--mint-leaf) 8%, white);
+  --aurora: var(--mint-leaf);
+  --nebula: var(--royal-gold);
+  --ember: #ff6b7d;
+
+  --surface: color-mix(in oklab, var(--obsidian) 94%, var(--ink));
+  --surface-raised: color-mix(in oklab, var(--obsidian) 84%, var(--ink)); /* popovers, dialogs (layer 2) */
+  --line: color-mix(in oklab, var(--ink) 12%, transparent);
+  --muted-ink: color-mix(in oklab, var(--ink) 62%, var(--obsidian));
+
+  --glass-top: color-mix(in oklab, var(--ink) 10%, transparent); /* cards (layer 1) */
+  --glass-bottom: color-mix(in oklab, var(--ink) 6%, transparent);
+  --glass-hi: color-mix(in oklab, var(--ink) 14%, transparent);
+  --glass-lo: rgb(0 0 0 / 0.6);
+  --glass-drop: 0 10px 30px -12px rgb(0 0 0 / 0.65);
+  --lift-drop: 0 18px 36px -14px rgb(0 0 0 / 0.75);
+  --well-bg: color-mix(in oklab, var(--obsidian) 70%, transparent);
+  --well-shadow: inset 0 2px 6px rgb(0 0 0 / 0.55);
+  --well-edge: color-mix(in oklab, var(--ink) 8%, transparent);
+  --key-glow: 65%;
+  --text-glow: 0 0 28px color-mix(in oklab, var(--aurora) 45%, transparent);
+  --wash-a: 16%;
+  --wash-b: 12%;
+  --selection: 35%;
+
+  --card: color-mix(in oklab, var(--ink) 8%, transparent);
+  --secondary: color-mix(in oklab, var(--ink) 9%, transparent);
+  --muted: color-mix(in oklab, var(--ink) 7%, transparent);
+  --accent: color-mix(in oklab, var(--aurora) 12%, transparent);
+  --input: color-mix(in oklab, var(--ink) 14%, transparent);
+}
+
+@theme inline {
+  --color-stormy-teal: var(--stormy-teal);
+  --color-mint-leaf: var(--mint-leaf);
+  --color-royal-gold: var(--royal-gold);
+  --color-gold: var(--gold);
+
+  --color-obsidian: var(--obsidian);
+  --color-ink: var(--ink);
+  --color-aurora: var(--aurora);
+  --color-nebula: var(--nebula);
+  --color-ember: var(--ember);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--line);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  /* One family per script: Space Grotesk has no Arabic glyphs, so Arabic falls through to Cairo. */
+  --font-sans: "Space Grotesk Variable", "Cairo Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    background-image:
+      radial-gradient(60rem 34rem at 85% -12%, color-mix(in oklab, var(--nebula) var(--wash-a), transparent), transparent 70%),
+      radial-gradient(52rem 30rem at 4% -4%, color-mix(in oklab, var(--aurora) var(--wash-b), transparent), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  /* Focus ring: a solid ring that sits slightly off the element and eases in. Keyboard focus only. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    animation: focus-in 0.18s ease-out;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--gold) var(--selection), transparent);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Surface utilities: glass layers and soft skeuomorphic depth
+   ------------------------------------------------------------------ */
+@utility glass {
+  background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 var(--glass-hi),
+    inset 0 -14px 24px -18px var(--glass-lo),
+    var(--glass-drop);
+}
+
+/* Cards that respond to the pointer: they rise slightly and their shadow deepens. Put it on the card itself, not on an element Framer Motion animates. */
+@utility lift {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in oklab, var(--aurora) 38%, var(--line));
+    box-shadow:
+      inset 0 1px 0 var(--glass-hi),
+      inset 0 -14px 24px -18px var(--glass-lo),
+      var(--lift-drop);
+  }
+}
+
+@utility soft-key {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--aurora) 88%, white), var(--aurora));
+  color: var(--obsidian);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 -3px 6px rgb(0 0 0 / 0.18),
+    0 6px 20px -6px color-mix(in oklab, var(--aurora) var(--key-glow), transparent);
+
+  &:hover:not(:disabled) {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.5),
+      inset 0 -3px 6px rgb(0 0 0 / 0.18),
+      0 12px 28px -8px color-mix(in oklab, var(--aurora) calc(var(--key-glow) + 15%), transparent);
+  }
+
+  &:active:not(:disabled) {
+    box-shadow:
+      inset 0 2px 6px rgb(0 0 0 / 0.28),
+      0 2px 8px -4px color-mix(in oklab, var(--aurora) var(--key-glow), transparent);
+  }
+}
+
+@utility soft-well {
+  background: var(--well-bg);
+  box-shadow:
+    var(--well-shadow),
+    inset 0 -1px 0 var(--well-edge);
+}
+
+@utility text-glow {
+  text-shadow: var(--text-glow);
+}
+
+@utility aurora-text {
+  background-image: linear-gradient(100deg, var(--aurora), var(--nebula));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility skeleton {
+  background-color: color-mix(in oklab, var(--ink) 7%, transparent);
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in oklab, var(--ink) 10%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* ------------------------------------------------------------------
+   Keyframes
+   ------------------------------------------------------------------ */
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes focus-in {
+  from {
+    outline-offset: 0;
+    outline-color: transparent;
+  }
+}
+
+@keyframes wave-sway {
+  from {
+    transform: translateX(-2.5px);
+  }
+  to {
+    transform: translateX(2.5px);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.logo-wave {
+  transform-box: fill-box;
+  animation: wave-sway 4.5s ease-in-out infinite alternate;
+}
+
+.float-soft {
+  animation: float-soft 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
