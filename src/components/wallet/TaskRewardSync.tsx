@@ -5,11 +5,6 @@ import { TASKS } from "@/data/tasks";
 import { useTaskProgress } from "@/lib/task-progress";
 import { useCurrentUser, useServices } from "@/store/AppStoreProvider";
 
-/**
- * Pays the reward of every task the seeker has submitted into the wallet. It runs for the whole signed-in area, so a
- * task submitted on /tasks is paid right away, and tasks submitted before the wallet existed are paid once too.
- * The reducer pays each task only once, so running this again is harmless.
- */
 export function TaskRewardSync() {
   const user = useCurrentUser();
   const services = useServices();

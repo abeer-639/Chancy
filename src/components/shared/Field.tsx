@@ -18,7 +18,6 @@ interface FieldProps {
   children: (props: FieldRenderProps) => React.ReactNode;
 }
 
-/** Label + control + error message, wired with the right ids and aria attributes. */
 export function Field({ label, error, hint, className, children }: FieldProps) {
   const id = useId();
   const messageId = `${id}-message`;

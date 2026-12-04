@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 import { getErrorCode } from "@/services";
 import { useAppState, useCurrentUser, useServices } from "@/store/AppStoreProvider";
 
-/** Heart toggle for companies to save a received application. Same optimistic behavior as the job heart. */
 export function ApplicationFavoriteButton({ applicationId, className }: { applicationId: string; className?: string }) {
   const t = useTranslations("received");
   const tErrors = useTranslations("errors");

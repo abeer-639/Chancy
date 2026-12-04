@@ -64,7 +64,6 @@ function SeekerApplications({ userId }: { userId: string }) {
   );
 }
 
-/** Seekers see their own applications; companies see the ones they received. */
 export function ApplicationsView() {
   const t = useTranslations("nav");
   const tPage = useTranslations("applications");

@@ -1,13 +1,11 @@
 import type { Locale, SalaryRange } from "@/types";
 
-// Latin digits in Arabic for readability (ar-u-nu-latn).
 const intlLocale = (locale: Locale) => (locale === "ar" ? "ar-u-nu-latn" : "en-US");
 
 export function formatNumber(value: number, locale: Locale) {
   return new Intl.NumberFormat(intlLocale(locale)).format(value);
 }
 
-/** USD is always formatted with en-US ("$1,800") so RTL never reorders the symbol and digits. */
 export function formatMoney(value: number) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -35,7 +33,6 @@ export function formatRelative(iso: string, locale: Locale, now: number = Date.n
   return rtf.format(Math.round(diffSeconds / 86400), "day");
 }
 
-/** "2026-09" style key used to renew monthly points without a cron job. */
 export function getPeriodKey(date: Date = new Date()) {
   const month = String(date.getMonth() + 1).padStart(2, "0");
   return `${date.getFullYear()}-${month}`;

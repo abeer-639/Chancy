@@ -11,7 +11,6 @@ interface PriceTagProps {
   className?: string;
 }
 
-/** Shows the price; when discounted, the old price is struck through and the new one animates in. */
 export function PriceTag({ base, final = base, suffix, className }: PriceTagProps) {
   const discounted = final < base;
 

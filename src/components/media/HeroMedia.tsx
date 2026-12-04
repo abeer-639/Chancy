@@ -7,14 +7,9 @@ import { useImageAvailable } from "./AssetsProvider";
 
 interface HeroMediaProps {
   className?: string;
-  /** Adds a gradient over the media so text stays readable and the image blends into the page. */
   scrim?: boolean;
 }
 
-/**
- * Background layer for a hero. Always paints the brand gradient, then hero-bg.webp on top when the file exists,
- * and the looping video above both when it is enabled in config/hero.ts and the file exists.
- */
 export function HeroMedia({ className, scrim = false }: HeroMediaProps) {
   const isAvailable = useImageAvailable();
   const hasImage = isAvailable(HERO.image);

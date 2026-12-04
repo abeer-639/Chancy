@@ -6,10 +6,6 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useCurrentUser } from "@/store/AppStoreProvider";
 
-/**
- * The landing page (/) is the same page for everyone. These pieces only change their buttons:
- * a visitor sees sign-up / log-in, a signed-in user sees a single button into the app.
- */
 export function HeaderActions() {
   const t = useTranslations("landing");
   const user = useCurrentUser();
@@ -33,7 +29,6 @@ export function HeaderActions() {
   );
 }
 
-/** Primary + secondary call to action used in the hero and at the bottom of the page. */
 export function HeroActions({ className }: { className?: string }) {
   const t = useTranslations("landing");
   const user = useCurrentUser();

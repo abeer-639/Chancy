@@ -15,7 +15,6 @@ export function ProfileView() {
   return (
     <PageShell title={t("profile")} description={user.role === "company" ? tPage("companyDescription") : tPage("seekerDescription")}>
       <div className="glass max-w-3xl rounded-2xl p-5 sm:p-7">
-        {/* key: a fresh form when the signed-in account changes */}
         {user.role === "company" ? <CompanyProfileForm key={user.id} user={user} /> : <SeekerProfileForm key={user.id} user={user} />}
       </div>
     </PageShell>

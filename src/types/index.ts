@@ -29,7 +29,7 @@ export interface PointsLogEntry {
   id: string;
   delta: number;
   reason: "apply" | "renewal" | "wallet";
-  at: string; // ISO date
+  at: string;
   jobId?: string;
 }
 
@@ -38,14 +38,11 @@ export type WithdrawMethod = "shamcash" | "syriatel" | "alharam" | "alfouad" | "
 export interface WalletEntry {
   id: string;
   kind: "task" | "points" | "withdrawal";
-  /** Signed whole USD: positive for a reward, negative when money leaves the wallet. */
   amount: number;
-  at: string; // ISO date
+  at: string;
   taskId?: string;
-  /** Application points added (kind "points"). */
   points?: number;
   method?: WithdrawMethod;
-  /** Phone (and recipient name for transfer offices) given for a withdrawal. */
   account?: string;
 }
 
@@ -58,19 +55,15 @@ export interface User {
   id: string;
   role: Role;
   email: string;
-  /** Demo only. Never store real passwords like this. */
   password: string;
   field: JobField;
   avatarUrl?: string;
-  // seeker
   firstName?: string;
   lastName?: string;
   isBeginner?: boolean;
   points?: { balance: number; periodKey: string; log: PointsLogEntry[] };
   seekerProfile?: SeekerProfile;
-  /** Task rewards in whole USD. Missing on accounts created before the wallet existed (treated as empty). */
   wallet?: Wallet;
-  // company
   companyName?: string;
   companyProfile?: CompanyProfile;
 }
@@ -87,7 +80,7 @@ export interface Job {
   imageUrl?: string;
   isBeginnerFriendly: boolean;
   discountCode?: string;
-  questions: string[]; // max MAX_QUESTIONS
+  questions: string[];
   status: "open" | "closed";
   createdAt: string;
 }

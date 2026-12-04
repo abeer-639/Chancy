@@ -15,7 +15,6 @@ interface EditApplicationDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
-/** Editing is free and only possible while the application is still pending. */
 export function EditApplicationDialog({ application, job, open, onOpenChange }: EditApplicationDialogProps) {
   const t = useTranslations("applications");
   const tApply = useTranslations("apply");

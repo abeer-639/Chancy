@@ -16,7 +16,6 @@ import { getErrorCode } from "@/services";
 import { useServices } from "@/store/AppStoreProvider";
 import type { Job, Locale } from "@/types";
 
-// Dialogs load their code and mount only after the first click on Edit or Delete.
 const DeleteJobDialog = dynamic(() => import("./DeleteJobDialog").then((mod) => mod.DeleteJobDialog));
 const EditJobDialog = dynamic(() => import("./EditJobDialog").then((mod) => mod.EditJobDialog));
 

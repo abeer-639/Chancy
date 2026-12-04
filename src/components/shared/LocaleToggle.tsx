@@ -8,7 +8,6 @@ import { LOCALE_COOKIE } from "@/lib/constants";
 import { setCookie } from "@/lib/cookies";
 import { cn } from "@/lib/utils";
 
-/** Switches between Arabic (default) and English. The choice is saved in a cookie so the server renders the right language. */
 export function LocaleToggle({ className }: { className?: string }) {
   const t = useTranslations("nav");
   const locale = useLocale();

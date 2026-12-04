@@ -65,7 +65,7 @@ export function SeekerProfileForm({ user }: { user: User }) {
   const pickCv = (file: File) => {
     try {
       const stored = storage.previewCv(file);
-      storage.release(stored.url); // only the name is kept in this demo
+      storage.release(stored.url);
       setFileError(null);
       setValue("defaultCvName", stored.name, { shouldDirty: true });
     } catch (error) {

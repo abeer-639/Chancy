@@ -104,7 +104,6 @@ function TaskCard({ task, status, onChange }: TaskCardProps) {
   );
 }
 
-/** Seeker-only catalog of small tasks (interactions, ratings, design, editing...). Progress is local to this browser. */
 export function TasksView() {
   const t = useTranslations("tasks");
   const locale = useLocale() as Locale;
@@ -177,7 +176,6 @@ export function TasksView() {
                 status={progress[task.id]}
                 onChange={(status) => {
                   setStatus(task.id, status);
-                  // The reward itself is paid by TaskRewardSync (mounted in the app shell); this is just the confirmation.
                   if (status === "submitted") toast.success(t("rewardAdded", { amount: formatMoney(task.reward) }));
                 }}
               />

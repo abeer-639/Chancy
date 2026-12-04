@@ -13,7 +13,6 @@ interface FavoriteButtonProps {
   className?: string;
 }
 
-/** Heart toggle for seekers. Flips instantly with useOptimistic and rolls back if the request fails. */
 export function FavoriteButton({ jobId, className }: FavoriteButtonProps) {
   const t = useTranslations("jobCard");
   const tErrors = useTranslations("errors");

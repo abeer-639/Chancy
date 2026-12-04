@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-// Messages are keys under the `validation` namespace; forms translate them.
 const required = { error: "required" };
 
 export const contactSchema = z.object({

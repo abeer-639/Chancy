@@ -6,7 +6,6 @@ import { createUsers } from "./users";
 
 export { DEMO_PASSWORD } from "./users";
 
-/** Fresh demo data. Dates are relative to `now` so the demo never looks stale. */
 export function createSeedState(now: Date = new Date()): PersistedState {
   return {
     sessionUserId: null,

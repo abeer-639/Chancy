@@ -16,7 +16,6 @@ import { JobCover } from "./JobCover";
 
 interface JobCardProps {
   job: Job;
-  /** Position in the list; used to stagger the entrance within each batch of 4. */
   index: number;
 }
 

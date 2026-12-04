@@ -15,7 +15,6 @@ interface StarRatingProps {
   describedBy?: string;
 }
 
-/** Five-star picker built on a radio group, so arrow keys and screen readers work as expected. */
 export function StarRating({ value, onChange, label, starLabel, invalid, describedBy }: StarRatingProps) {
   return (
     <RadioGroup.Root
@@ -44,7 +43,6 @@ export function StarRating({ value, onChange, label, starLabel, invalid, describ
   );
 }
 
-/** Read-only stars. */
 export function StarsDisplay({ value, label, className }: { value: number; label: string; className?: string }) {
   return (
     <span role="img" aria-label={label} className={cn("inline-flex gap-0.5", className)}>

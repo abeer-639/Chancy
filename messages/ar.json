@@ -297,9 +297,7 @@
   "states": {
     "errorTitle": "حدث خطأ ما",
     "errorDescription": "تعذّر تحميل المحتوى. حاول مرة أخرى بعد قليل.",
-    "retry": "إعادة المحاولة",
-    "comingSoonTitle": "هذا القسم قيد البناء",
-    "comingSoonDescription": "سيكتمل في إحدى المراحل القادمة."
+    "retry": "إعادة المحاولة"
   },
   "errors": {
     "network": "تعذّر الاتصال. حاول مرة أخرى.",
@@ -412,11 +410,6 @@
     "factPoints": "{count} نقاط تقديم تتجدد كل شهر",
     "factFields": "{count} مجالات عمل",
     "factQuestions": "حتى {count} أسئلة مخصصة لكل وظيفة",
-    "mockJobTitle": "مطوّر واجهات React",
-    "mockJobMeta": "Nova Labs",
-    "mockBadge": "للناشئين",
-    "mockNotice": "تم قبول طلبك مبدئياً",
-    "mockNoticeMeta": "قبل دقيقتين",
     "howTitle": "كيف تعمل المنصة",
     "howText": "ثلاث خطوات من التسجيل إلى أول رد.",
     "steps": {

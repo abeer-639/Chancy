@@ -14,7 +14,6 @@ interface PaymentStepProps {
   onBack: () => void;
 }
 
-/** Mock payment: nothing is charged and skipping does not block the flow. */
 export function PaymentStep({ submitting, onPaid, onSkip, onBack }: PaymentStepProps) {
   const t = useTranslations("auth");
 

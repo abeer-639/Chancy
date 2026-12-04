@@ -18,11 +18,9 @@ import { useServices } from "@/store/AppStoreProvider";
 interface PublishPaymentDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** Called after the (mock) payment; `code` is the valid discount code, if one was applied. */
   onPaid: (code: string | undefined) => Promise<void>;
 }
 
-/** Shown when a company without an active subscription publishes a job. Startups get a discount with a code. */
 export function PublishPaymentDialog({ open, onOpenChange, onPaid }: PublishPaymentDialogProps) {
   const t = useTranslations("publish");
   const tAuth = useTranslations("auth");
@@ -58,7 +56,6 @@ export function PublishPaymentDialog({ open, onOpenChange, onPaid }: PublishPaym
 
   const pay = async () => {
     setError(null);
-    // A typed code that was never applied is checked first, so the price shown is the price paid.
     let applied = quote;
     if (code.trim() && quote?.code !== code.trim().toUpperCase()) {
       applied = await applyCode();

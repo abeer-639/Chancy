@@ -22,13 +22,11 @@ interface ApplicationFormProps {
   savedCvName?: string;
   submitLabel: string;
   submittingLabel: string;
-  /** Throw a ServiceError to show it inside the form. */
   onSubmit: (values: ApplicationValues) => Promise<void>;
   onCancel?: () => void;
   footerNote?: React.ReactNode;
 }
 
-/** Used for both a new application and editing a pending one. */
 export function ApplicationForm({
   job,
   initial,
@@ -68,8 +66,8 @@ export function ApplicationForm({
 
   const pickFile = (file: File) => {
     try {
-      const stored = storage.previewCv(file); // validates type (PDF) and size (5MB)
-      storage.release(stored.url); // only the name is kept; nothing is uploaded in this demo
+      const stored = storage.previewCv(file);
+      storage.release(stored.url);
       setFileError(null);
       setValue("cvName", stored.name, { shouldValidate: true });
     } catch (error) {

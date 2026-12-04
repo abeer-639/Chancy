@@ -45,7 +45,6 @@ export function ApplyView({ id }: { id: string }) {
   const services = useServices();
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<Result | null>(null);
-  // Set before submitting so the "already applied" / "no points" guards don't flash after the point is spent.
   const [sent, setSent] = useState(false);
   const key = `${id}|${attempt}`;
 

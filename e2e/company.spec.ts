@@ -24,7 +24,7 @@ test.describe("company journey", () => {
       const add = page.getByRole("button", { name: "إضافة سؤال" });
       if (await add.isEnabled()) await add.click();
     }
-    await expect(page.getByRole("button", { name: "إضافة سؤال" })).toBeDisabled(); // max 6
+    await expect(page.getByRole("button", { name: "إضافة سؤال" })).toBeDisabled();
     for (let i = 0; i < 6; i++) await page.getByRole("button", { name: /^حذف: السؤال/ }).last().click();
 
     await page.getByRole("button", { name: "نشر الوظيفة" }).click();

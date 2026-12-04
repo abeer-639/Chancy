@@ -20,7 +20,6 @@ import { useHydrated, useServices } from "@/store/AppStoreProvider";
 import { EMPTY_JOB_VALUES } from "./jobFormUtils";
 import { StringListEditor } from "./StringListEditor";
 
-// How many example texts exist in messages/ar.json under jobForm.requirementExamples / questionExamples.
 const REQUIREMENT_EXAMPLES = 5;
 const QUESTION_EXAMPLES = 5;
 
@@ -28,12 +27,10 @@ interface JobFormProps {
   initial?: JobValues;
   submitLabel: string;
   submittingLabel: string;
-  /** Throw a ServiceError to show it inside the form. */
   onSubmit: (values: JobValues) => Promise<void>;
   onCancel?: () => void;
 }
 
-/** Used for adding a job and for editing one. */
 export function JobForm({ initial = EMPTY_JOB_VALUES, submitLabel, submittingLabel, onSubmit, onCancel }: JobFormProps) {
   const t = useTranslations("jobForm");
   const tv = useTranslations("validation");

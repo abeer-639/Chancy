@@ -7,11 +7,9 @@ interface RevealProps {
   children: React.ReactNode;
   delay?: number;
   className?: string;
-  /** Animate on mount instead of waiting to scroll into view (for content that is already on screen when the page opens). */
   immediate?: boolean;
 }
 
-/** Fade-in on scroll. Used for page headers, sections and cards. */
 export function Reveal({ children, delay = 0, className, immediate = false }: RevealProps) {
   return (
     <m.div

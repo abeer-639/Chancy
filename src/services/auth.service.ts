@@ -29,7 +29,6 @@ export type RegisterInput =
 
 export function createAuthService({ getState, dispatch }: ServiceContext) {
   const openSession = (user: User) => {
-    // The cookie is written before navigation so proxy.ts can read it on the next request.
     setCookie(ROLE_COOKIE, user.role);
     dispatch({ type: "LOGIN", userId: user.id });
   };
@@ -77,7 +76,6 @@ export function createAuthService({ getState, dispatch }: ServiceContext) {
       });
     },
 
-    /** Saves profile edits (name, bio, skills, company details...). */
     updateProfile(userId: string, patch: Partial<User>) {
       return simulate(() => {
         if (!getState().users.some((u) => u.id === userId)) throw new ServiceError("not_found");
@@ -85,7 +83,6 @@ export function createAuthService({ getState, dispatch }: ServiceContext) {
       });
     },
 
-    /** Mock payment: marks the company subscription as active. */
     activateSubscription(userId: string) {
       return simulate(() => {
         const user = getState().users.find((u) => u.id === userId);

@@ -14,7 +14,6 @@ interface StringListEditorProps {
   itemError: (index: number) => string | undefined;
   listError?: string;
   max: number;
-  /** Example text for the row at this index, so rows do not all show the same hint. */
   placeholder: (index: number) => string;
   addLabel: string;
   removeLabel: string;
@@ -23,7 +22,6 @@ interface StringListEditorProps {
   onRemove: (index: number) => void;
 }
 
-/** A list of single-line inputs with add/remove, used for requirements and application questions. */
 export function StringListEditor({
   label,
   hint,

@@ -56,7 +56,6 @@ export function createApplicationsService({ getState, dispatch }: ServiceContext
       });
     },
 
-    /** Checks: job open, beginner-only rule, no duplicate, enough points. Costs 1 point. */
     create(input: NewApplicationInput) {
       return simulate(() => {
         const state = getState();
@@ -87,7 +86,6 @@ export function createApplicationsService({ getState, dispatch }: ServiceContext
       });
     },
 
-    /** Editing is free and only allowed while the status is "pending". */
     update(id: string, patch: { answers?: string[]; cvName?: string }) {
       return simulate(() => {
         const application = getState().applications.find((a) => a.id === id);
@@ -97,7 +95,6 @@ export function createApplicationsService({ getState, dispatch }: ServiceContext
       });
     },
 
-    /** Deleting never refunds the point. */
     remove(id: string) {
       return simulate(() => {
         if (!getState().applications.some((a) => a.id === id)) throw new ServiceError("not_found");

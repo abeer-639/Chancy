@@ -1,4 +1,3 @@
-// Labels come from the dictionaries (messages/*.json) under `fields.<key>`.
 export const JOB_FIELDS = [
   "tech",
   "design",

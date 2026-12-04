@@ -18,7 +18,6 @@ import { FieldSelect } from "./FieldSelect";
 import { FormAlert } from "./FormAlert";
 import { PaymentStep } from "./PaymentStep";
 
-/** Two steps: company details, then the (mock) payment step. */
 export function CompanySignupForm() {
   const t = useTranslations("auth");
   const tv = useTranslations("validation");
@@ -52,7 +51,6 @@ export function CompanySignupForm() {
       toast.success(t("signupSuccess", { name: values.companyName }));
       router.replace("/jobs");
     } catch (error) {
-      // Most likely "email taken": send the user back to fix the details.
       setServerError(tErrors(getErrorCode(error)));
       setStep("details");
       setSubmitting(false);

@@ -13,7 +13,6 @@ import { clearTaskProgress } from "@/lib/task-progress";
 import { useServices } from "@/store/AppStoreProvider";
 import type { Locale } from "@/types";
 
-// The rating dialog loads and mounts only after the first click on "Rate the site".
 const ReviewDialog = dynamic(() => import("@/components/reviews/ReviewDialog").then((mod) => mod.ReviewDialog));
 
 const SOCIAL = [

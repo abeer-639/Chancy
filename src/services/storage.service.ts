@@ -4,7 +4,6 @@ import { ServiceError } from "./errors";
 export interface StoredFile {
   name: string;
   size: number;
-  /** Local object URL. Swap this service for Vercel Blob later; callers keep using `name` and `url`. */
   url: string;
 }
 
@@ -20,10 +19,6 @@ export const storageService = {
     return { name: file.name, size: file.size, url: URL.createObjectURL(file) };
   },
 
-  /**
-   * Shrinks an image and returns it as a data URL, so it survives a reload (object URLs don't).
-   * Used for job covers, which are kept in localStorage; swap for Vercel Blob later.
-   */
   async imageToDataUrl(file: File, maxWidth = 1200): Promise<string> {
     if (!file.type.startsWith("image/")) throw new ServiceError("invalid_file_type");
     const bitmap = await createImageBitmap(file);

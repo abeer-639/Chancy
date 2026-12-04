@@ -16,7 +16,6 @@ export type ServiceErrorCode =
   | "insufficient_balance"
   | "below_minimum";
 
-/** The UI maps `code` to a translated message under `errors.<code>`. */
 export class ServiceError extends Error {
   readonly code: ServiceErrorCode;
 

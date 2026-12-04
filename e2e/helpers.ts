@@ -1,6 +1,5 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
-/** Demo accounts (see README). They sign in through the real login form. */
 export const ACCOUNTS = {
   seeker: "seeker@chancy.demo",
   beginner: "beginner@chancy.demo",
@@ -16,4 +15,15 @@ export async function loginAs(page: Page, account: keyof typeof ACCOUNTS) {
   await page.getByRole("button", { name: "دخول", exact: true }).click();
   await expect(page).toHaveURL("/jobs");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+}
+
+export async function settledBox(page: Page, locator: Locator) {
+  let previous = await locator.boundingBox();
+  for (let i = 0; i < 20; i++) {
+    await page.waitForTimeout(150);
+    const current = await locator.boundingBox();
+    if (previous && current && previous.x === current.x && previous.y === current.y) return current;
+    previous = current;
+  }
+  return previous;
 }

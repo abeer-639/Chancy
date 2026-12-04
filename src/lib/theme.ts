@@ -3,7 +3,6 @@
 import { useSyncExternalStore } from "react";
 import { THEME_STORAGE_KEY } from "@/lib/constants";
 
-/** The inline script in app/layout.tsx puts the `dark` class on <html> before the first paint. */
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
@@ -22,6 +21,5 @@ export function setTheme(theme: "light" | "dark") {
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {
-    // Private mode or blocked storage: the choice just lasts for this visit.
   }
 }

@@ -3,12 +3,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ------------------------------------------------------------------
-   Design tokens. Three brand colors (--stormy-teal, --mint-leaf, --royal-gold);
-   the light theme is the default and `.dark` on <html> switches to the dark one.
-   Token names (obsidian = background, ink = text, aurora = primary, nebula = secondary,
-   ember = destructive) are kept so every component works in both themes unchanged.
-   ------------------------------------------------------------------ */
 :root {
   --stormy-teal: #156064ff;
   --mint-leaf: #00c49aff;
@@ -16,23 +10,19 @@
 
   --radius: 0.875rem;
 
-  /* Layering: the page is the lowest layer, cards sit slightly lighter on top of it, popovers and dialogs above both. */
-  /* light theme */
-  --obsidian: color-mix(in oklab, var(--stormy-teal) 8%, white); /* background (layer 0) */
-  --ink: color-mix(in oklab, var(--stormy-teal) 55%, black); /* text */
-  --aurora: var(--stormy-teal); /* primary */
-  --nebula: color-mix(in oklab, var(--mint-leaf) 30%, var(--stormy-teal)); /* secondary (text-safe mint) */
-  --ember: #b91c36; /* destructive / rejected */
-  --gold: var(--royal-gold); /* highlights: selection, ratings */
+  --obsidian: color-mix(in oklab, var(--stormy-teal) 8%, white);
+  --ink: color-mix(in oklab, var(--stormy-teal) 55%, black);
+  --aurora: var(--stormy-teal);
+  --nebula: color-mix(in oklab, var(--mint-leaf) 30%, var(--stormy-teal));
+  --ember: #b91c36;
+  --gold: var(--royal-gold);
 
-  /* derived surfaces */
   --surface: color-mix(in oklab, var(--obsidian) 94%, var(--ink));
   --surface-raised: white;
   --line: color-mix(in oklab, var(--ink) 14%, transparent);
   --muted-ink: color-mix(in oklab, var(--ink) 74%, var(--obsidian));
 
-  /* depth helpers used by the surface utilities below */
-  --glass-top: rgb(255 255 255 / 0.96); /* cards (layer 1) */
+  --glass-top: rgb(255 255 255 / 0.96);
   --glass-bottom: rgb(255 255 255 / 0.82);
   --glass-hi: rgb(255 255 255 / 1);
   --glass-lo: color-mix(in oklab, var(--stormy-teal) 7%, transparent);
@@ -47,7 +37,6 @@
   --wash-b: 7%;
   --selection: 55%;
 
-  /* shadcn/ui contract */
   --background: var(--obsidian);
   --foreground: var(--ink);
   --card: color-mix(in oklab, white 70%, transparent);
@@ -69,18 +58,18 @@
 }
 
 .dark {
-  --obsidian: color-mix(in oklab, var(--stormy-teal) 30%, black); /* background (layer 0) */
+  --obsidian: color-mix(in oklab, var(--stormy-teal) 30%, black);
   --ink: color-mix(in oklab, var(--mint-leaf) 8%, white);
   --aurora: var(--mint-leaf);
   --nebula: var(--royal-gold);
   --ember: #ff6b7d;
 
   --surface: color-mix(in oklab, var(--obsidian) 94%, var(--ink));
-  --surface-raised: color-mix(in oklab, var(--obsidian) 84%, var(--ink)); /* popovers, dialogs (layer 2) */
+  --surface-raised: color-mix(in oklab, var(--obsidian) 84%, var(--ink));
   --line: color-mix(in oklab, var(--ink) 12%, transparent);
   --muted-ink: color-mix(in oklab, var(--ink) 62%, var(--obsidian));
 
-  --glass-top: color-mix(in oklab, var(--ink) 10%, transparent); /* cards (layer 1) */
+  --glass-top: color-mix(in oklab, var(--ink) 10%, transparent);
   --glass-bottom: color-mix(in oklab, var(--ink) 6%, transparent);
   --glass-hi: color-mix(in oklab, var(--ink) 14%, transparent);
   --glass-lo: rgb(0 0 0 / 0.6);
@@ -142,7 +131,6 @@
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
 
-  /* One family per script: Space Grotesk has no Arabic glyphs, so Arabic falls through to Cairo. */
   --font-sans: "Space Grotesk Variable", "Cairo Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -169,7 +157,6 @@
     background-attachment: fixed;
   }
 
-  /* Focus ring: a solid ring that sits slightly off the element and eases in. Keyboard focus only. */
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
@@ -181,9 +168,6 @@
   }
 }
 
-/* ------------------------------------------------------------------
-   Surface utilities: glass layers and soft skeuomorphic depth
-   ------------------------------------------------------------------ */
 @utility glass {
   background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
   border: 1px solid var(--line);
@@ -194,7 +178,6 @@
     var(--glass-drop);
 }
 
-/* Cards that respond to the pointer: they rise slightly and their shadow deepens. Put it on the card itself, not on an element Framer Motion animates. */
 @utility lift {
   transition:
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
@@ -263,9 +246,6 @@
   animation: shimmer 1.6s linear infinite;
 }
 
-/* ------------------------------------------------------------------
-   Keyframes
-   ------------------------------------------------------------------ */
 @keyframes shimmer {
   from {
     background-position: 200% 0;
@@ -291,6 +271,12 @@
   }
 }
 
+@keyframes wave-travel {
+  to {
+    transform: translateX(-350px);
+  }
+}
+
 @keyframes float-soft {
   0%,
   100% {
@@ -304,6 +290,10 @@
 .logo-wave {
   transform-box: fill-box;
   animation: wave-sway 4.5s ease-in-out infinite alternate;
+}
+
+.wave-travel {
+  animation: wave-travel 16s linear infinite;
 }
 
 .float-soft {

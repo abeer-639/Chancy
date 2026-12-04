@@ -22,7 +22,6 @@ interface ReviewDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
-/** Rate the site. Writes through services.reviews into the existing ADD_REVIEW action. */
 export function ReviewDialog({ open, onOpenChange }: ReviewDialogProps) {
   const t = useTranslations("reviews");
   const locale = useLocale() as Locale;

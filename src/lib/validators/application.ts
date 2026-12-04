@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-// Messages are keys under the `validation` namespace; forms translate them.
 export const MAX_ANSWER_LENGTH = 1000;
 
 export function createApplicationSchema() {

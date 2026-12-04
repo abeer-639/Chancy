@@ -18,7 +18,6 @@ import { ConvertForm } from "./ConvertForm";
 import { WalletHistory } from "./WalletHistory";
 import { WithdrawDialog } from "./WithdrawDialog";
 
-/** Seeker-only wallet: the money earned from Chancy tasks, converted to application points or withdrawn. */
 export function WalletView() {
   const t = useTranslations("wallet");
   const user = useCurrentUser();

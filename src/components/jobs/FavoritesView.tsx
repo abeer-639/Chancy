@@ -21,7 +21,6 @@ function SeekerFavorites({ userId }: { userId: string }) {
   const load = useCallback(() => service.list(userId, "job"), [service, userId]);
   const { status, retry } = useLoadGate(load);
 
-  // Derived from the store, so un-favoriting removes the card as soon as the request settles.
   const saved = useMemo(() => {
     const ids = new Set(favorites.filter((f) => f.userId === userId && f.kind === "job").map((f) => f.targetId));
     return jobs.filter((job) => ids.has(job.id));
@@ -116,7 +115,6 @@ function CompanyFavorites({ userId }: { userId: string }) {
   );
 }
 
-/** Seekers see saved jobs; companies see saved applications. */
 export function FavoritesView() {
   const t = useTranslations("nav");
   const tPage = useTranslations("favorites");

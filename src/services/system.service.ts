@@ -5,7 +5,6 @@ import type { ServiceContext } from "./context";
 
 export function createSystemService({ dispatch }: ServiceContext) {
   return {
-    /** Restores the original demo data and signs everyone out. */
     resetDemo() {
       deleteCookie(ROLE_COOKIE);
       dispatch({ type: "RESET_DEMO", state: createSeedState() });

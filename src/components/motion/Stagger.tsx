@@ -15,7 +15,6 @@ interface StaggerListProps {
   children: React.ReactNode;
 }
 
-/** A list whose items fade in one after another when it scrolls into view. Pair with StaggerItem. */
 export function StaggerList({ as = "ul", className, children }: StaggerListProps) {
   const Tag = as === "ol" ? m.ol : m.ul;
   return (
@@ -31,7 +30,6 @@ export function StaggerList({ as = "ul", className, children }: StaggerListProps
   );
 }
 
-/** Keep hover effects (like `lift`) on an element inside the item: this element's transform belongs to the animation. */
 export function StaggerItem({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
     <m.li className={cn(className)} variants={item}>

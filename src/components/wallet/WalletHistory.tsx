@@ -9,7 +9,6 @@ import type { Locale, WalletEntry } from "@/types";
 
 const ICONS = { task: ListChecks, points: Repeat2, withdrawal: Banknote } as const;
 
-/** Every movement in the wallet, newest first: rewards in, points conversions and withdrawal requests out. */
 export function WalletHistory({ entries }: { entries: WalletEntry[] }) {
   const t = useTranslations("wallet");
   const tTasks = useTranslations("tasks");

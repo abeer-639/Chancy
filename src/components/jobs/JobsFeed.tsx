@@ -21,9 +21,7 @@ const toNumber = (value: string) => {
 };
 
 interface JobsFeedProps {
-  /** Only beginner jobs (used by the startups page). */
   beginnerOnly?: boolean;
-  /** Section heading; defaults to "Latest jobs". */
   title?: string;
 }
 
@@ -37,7 +35,6 @@ function FeedFallback() {
   );
 }
 
-/** The filters live in the URL (useSearchParams), which needs a Suspense boundary during prerendering. */
 export function JobsFeed(props: JobsFeedProps = {}) {
   return (
     <Suspense fallback={<FeedFallback />}>
@@ -63,7 +60,6 @@ function JobsFeedContent({ beginnerOnly, title }: JobsFeedProps) {
     beginnerOnly,
   });
 
-  // Infinite scroll: load the next 4 when the sentinel gets within 300px of the viewport.
   const sentinelRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const node = sentinelRef.current;

@@ -12,7 +12,6 @@ interface CountUpProps {
   duration?: number;
 }
 
-/** Animates between numbers (0 → value on mount, old → new on change). */
 export function CountUp({ value, className, duration = 0.9 }: CountUpProps) {
   const locale = useLocale() as Locale;
   const reduce = useReducedMotion();

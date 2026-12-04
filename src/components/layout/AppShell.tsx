@@ -34,8 +34,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  // A role cookie without a session (logout, or localStorage was cleared) must be removed first,
-  // otherwise proxy.ts would bounce / and /login back to /jobs and create a redirect loop.
   useEffect(() => {
     if (!hydrated || user) return;
     deleteCookie(ROLE_COOKIE);
@@ -80,7 +78,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       <div className={cn("flex min-h-dvh flex-col", sidebarOpen && "lg:ps-72")}>
-        {/* Top bar: always on small screens, and on large screens only while the sidebar is hidden. */}
         <header
           className={cn(
             "glass sticky top-0 z-20 flex h-14 items-center justify-between border-x-0 border-t-0 px-4",
@@ -88,7 +85,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           )}
         >
           <div className="flex items-center gap-2">
-            {/* Same place as the sidebar's close button: 20px from the start edge, centered in the 56px bar. */}
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
@@ -99,17 +95,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             >
               <PanelRightOpen className="size-[18px] ltr:-scale-x-100" aria-hidden="true" />
             </button>
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label={t("openMenu")}
+              aria-expanded={drawerOpen}
+              className="text-muted-foreground hover:bg-muted hover:text-foreground active:bg-secondary ms-1 grid size-9 shrink-0 place-items-center rounded-xl transition-colors lg:hidden"
+            >
+              <Menu className="size-5" aria-hidden="true" />
+            </button>
             <Logo />
           </div>
-          <button
-            type="button"
-            onClick={() => setDrawerOpen(true)}
-            aria-label={t("openMenu")}
-            aria-expanded={drawerOpen}
-            className="grid size-10 place-items-center rounded-xl transition-colors hover:bg-muted lg:hidden"
-          >
-            <Menu className="size-5" aria-hidden="true" />
-          </button>
         </header>
 
         <main id="main-content" className="flex-1">

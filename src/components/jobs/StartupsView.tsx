@@ -6,7 +6,6 @@ import { PageShell } from "@/components/layout/PageShell";
 import { useCurrentUser } from "@/store/AppStoreProvider";
 import { JobsFeed } from "./JobsFeed";
 
-/** Beginner-only jobs. Experienced seekers see them locked; beginners and companies see them open. */
 export function StartupsView() {
   const t = useTranslations("nav");
   const tPage = useTranslations("startups");

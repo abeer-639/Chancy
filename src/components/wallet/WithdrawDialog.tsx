@@ -38,7 +38,6 @@ interface WithdrawFormProps {
   onBusyChange: (busy: boolean) => void;
 }
 
-/** The dialog content is unmounted while the dialog is closed, so every opening starts from a clean form. */
 function WithdrawForm({ userId, balance, onDone, onBusyChange }: WithdrawFormProps) {
   const t = useTranslations("wallet");
   const tv = useTranslations("validation");
@@ -171,7 +170,6 @@ function WithdrawForm({ userId, balance, onDone, onBusyChange }: WithdrawFormPro
   );
 }
 
-/** Withdrawal request: pick a method (two cash wallets or three transfer offices), an amount from 10 USD, and the receiving details. */
 export function WithdrawDialog({ userId, balance, open, onOpenChange }: WithdrawDialogProps) {
   const t = useTranslations("wallet");
   const [busy, setBusy] = useState(false);

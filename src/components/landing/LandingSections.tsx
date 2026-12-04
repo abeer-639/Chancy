@@ -1,6 +1,7 @@
 import { BellRing, Briefcase, CheckCircle2, FileText, ListChecks, Sprout, Target } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { FadeIn, SlideIn } from "@/components/motion/Entrance";
 import { Reveal } from "@/components/motion/Reveal";
 import { StaggerItem, StaggerList } from "@/components/motion/Stagger";
 import { MONTHLY_POINTS } from "@/lib/constants";
@@ -45,11 +46,12 @@ interface FeatureProps {
   className?: string;
   tone?: "glass" | "solid" | "well";
   badge?: string;
+  side: "start" | "end";
 }
 
-function Feature({ icon: Icon, title, text, className, tone = "glass", badge }: FeatureProps) {
+function Feature({ icon: Icon, title, text, className, tone = "glass", badge, side }: FeatureProps) {
   return (
-    <StaggerItem className={className}>
+    <SlideIn as="li" from={side} delay={side === "end" ? 0.15 : 0} className={className}>
       <div
         className={cn(
           "relative flex h-full flex-col gap-3 rounded-3xl p-6",
@@ -69,7 +71,7 @@ function Feature({ icon: Icon, title, text, className, tone = "glass", badge }: 
           {text}
         </p>
       </div>
-    </StaggerItem>
+    </SlideIn>
   );
 }
 
@@ -89,14 +91,16 @@ export function Features() {
         <p className="text-muted-foreground">{t("featuresText")}</p>
       </Reveal>
 
-      <StaggerList className="mt-10 grid gap-4 md:grid-cols-6">
+      <ul className="mt-10 grid gap-4 md:grid-cols-6">
         <Feature
+          side="start"
           icon={Target}
           title={t("features.fields.title")}
           text={t("features.fields.text")}
           className="md:col-span-4"
         />
         <Feature
+          side="end"
           icon={Sprout}
           title={t("features.beginners.title")}
           text={t("features.beginners.text")}
@@ -104,12 +108,14 @@ export function Features() {
           className="md:col-span-2"
         />
         <Feature
+          side="start"
           icon={ListChecks}
           title={t("features.tasks.title")}
           text={t("features.tasks.text")}
           className="md:col-span-3"
         />
         <Feature
+          side="end"
           icon={FileText}
           title={t("features.cv.title")}
           text={t("features.cv.text")}
@@ -118,18 +124,20 @@ export function Features() {
           className="md:col-span-3"
         />
         <Feature
+          side="start"
           icon={CheckCircle2}
           title={t("features.points.title")}
           text={t("features.points.text", { count: MONTHLY_POINTS })}
           className="md:col-span-3"
         />
         <Feature
+          side="end"
           icon={BellRing}
           title={t("features.alerts.title")}
           text={t("features.alerts.text")}
           className="md:col-span-3"
         />
-      </StaggerList>
+      </ul>
     </section>
   );
 }
@@ -145,25 +153,30 @@ export function ForCompanies() {
       aria-labelledby="companies-title"
       className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6"
     >
-      <Reveal className="glass grid items-center gap-8 rounded-3xl p-6 sm:p-10 lg:grid-cols-2">
-        <div className="space-y-4">
+      <FadeIn className="glass grid items-center gap-8 rounded-3xl p-6 sm:p-10 lg:grid-cols-2">
+        <FadeIn delay={0.15} className="space-y-4">
           <Briefcase className="size-7 text-aurora" aria-hidden="true" />
           <h2 id="companies-title" className="text-2xl font-bold tracking-tight sm:text-3xl">
             {t("companiesTitle")}
           </h2>
           <p className="text-muted-foreground">{t("companiesText")}</p>
           <CompanyCta className="mt-2" />
-        </div>
+        </FadeIn>
 
         <ul className="space-y-3">
-          {COMPANY_POINTS.map((point) => (
-            <li key={point} className="soft-well flex items-start gap-3 rounded-2xl px-4 py-3 text-sm">
+          {COMPANY_POINTS.map((point, index) => (
+            <FadeIn
+              key={point}
+              as="li"
+              delay={0.3 + index * 0.1}
+              className="soft-well flex items-start gap-3 rounded-2xl px-4 py-3 text-sm"
+            >
               <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-aurora" aria-hidden="true" />
               <span>{t(`companyPoints.${point}`)}</span>
-            </li>
+            </FadeIn>
           ))}
         </ul>
-      </Reveal>
+      </FadeIn>
     </section>
   );
 }

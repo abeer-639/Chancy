@@ -9,7 +9,6 @@ import { CV_MIME_TYPE } from "@/lib/constants";
 interface CvPickerProps {
   id: string;
   value: string;
-  /** Name of the CV saved on the seeker's profile, offered as a one-click option. */
   savedName?: string;
   invalid?: boolean;
   describedBy?: string;
@@ -34,7 +33,7 @@ export function CvPicker({ id, value, savedName, invalid, describedBy, onPick, o
         aria-describedby={describedBy}
         onChange={(event) => {
           const file = event.target.files?.[0];
-          event.target.value = ""; // lets the same file be picked again after an error
+          event.target.value = "";
           if (file) onPick(file);
         }}
       />

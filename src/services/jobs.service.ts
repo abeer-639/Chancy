@@ -11,7 +11,6 @@ export interface JobFilters {
   field?: JobField | "all";
   minSalary?: number;
   maxSalary?: number;
-  /** Only jobs for beginners (the startups page). */
   beginnerOnly?: boolean;
 }
 
@@ -27,7 +26,6 @@ const byNewest = (a: Job, b: Job) => b.createdAt.localeCompare(a.createdAt);
 
 export function createJobsService({ getState, dispatch }: ServiceContext) {
   return {
-    /** Open jobs only, newest first, paginated (4 per page by default). */
     list(filters: JobFilters = {}, page = 1, pageSize = JOBS_PAGE_SIZE) {
       return simulate<JobPage>(() => {
         const query = filters.query?.trim().toLowerCase();

@@ -4,7 +4,6 @@ import type { Action, AppState, PersistedState } from "./types";
 
 const EMPTY_WALLET: Wallet = { balance: 0, log: [] };
 
-/** Accounts created before the wallet existed have no wallet field yet. */
 const walletOf = (user: User): Wallet => user.wallet ?? EMPTY_WALLET;
 
 export function createInitialState(seed: PersistedState): AppState {
@@ -56,7 +55,6 @@ export function appReducer(state: AppState, action: Action): AppState {
       const duplicate = state.applications.some(
         (a) => a.jobId === application.jobId && a.seekerId === application.seekerId,
       );
-      // Guards mirror the service checks so state can never go negative.
       if (!seeker?.points || seeker.points.balance < 1 || !job || job.status !== "open" || duplicate) return state;
 
       const notification: AppNotification = {
@@ -145,7 +143,6 @@ export function appReducer(state: AppState, action: Action): AppState {
     case "SYNC_POINTS_PERIOD": {
       const user = state.users.find((u) => u.id === action.userId);
       if (!user?.points || user.points.periodKey === action.periodKey) return state;
-      // Top up to the monthly amount, but never remove points the seeker added from the wallet.
       const renewedBalance = Math.max(user.points.balance, MONTHLY_POINTS);
       const notification: AppNotification = {
         id: action.notificationId,
@@ -183,7 +180,6 @@ export function appReducer(state: AppState, action: Action): AppState {
       const user = state.users.find((u) => u.id === action.userId);
       if (!user || user.role !== "seeker" || action.amount <= 0) return state;
       const wallet = walletOf(user);
-      // One reward per task: the same task can never be paid twice.
       if (wallet.log.some((e) => e.kind === "task" && e.taskId === action.taskId)) return state;
       const entry = { id: action.entryId, kind: "task" as const, amount: action.amount, at: action.now, taskId: action.taskId };
       return {
@@ -198,7 +194,6 @@ export function appReducer(state: AppState, action: Action): AppState {
       const user = state.users.find((u) => u.id === action.userId);
       if (!user?.points || user.role !== "seeker") return state;
       const wallet = walletOf(user);
-      // Guards mirror the service checks so neither balance can go negative.
       if (!Number.isInteger(action.usd) || action.usd < 1 || action.usd > wallet.balance) return state;
       const points = action.usd * POINTS_PER_USD;
       const entry = { id: action.entryId, kind: "points" as const, amount: -action.usd, at: action.now, points };

@@ -34,7 +34,6 @@ export function NewJobView() {
     router.push("/company/my-jobs");
   };
 
-  // With an active subscription the job is published right away; otherwise the payment dialog opens first.
   const handleSubmit = async (values: JobValues) => {
     if (subscribed) return publish(values);
     setPending(values);

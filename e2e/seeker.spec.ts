@@ -42,7 +42,7 @@ test.describe("seeker journey", () => {
     const before = await heart.getAttribute("aria-pressed");
     await heart.click();
     await expect(heart).toHaveAttribute("aria-pressed", before === "true" ? "false" : "true");
-    await page.waitForTimeout(1500); // fake network
+    await page.waitForTimeout(1500);
     await page.reload();
     await expect(page.locator("#jobs article button[aria-pressed]").first()).toHaveAttribute(
       "aria-pressed",

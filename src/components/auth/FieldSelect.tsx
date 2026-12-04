@@ -13,7 +13,6 @@ interface FieldSelectProps {
   describedBy?: string;
 }
 
-/** Job-field dropdown. Labels come from the dictionaries (`fields.<key>`). */
 export function FieldSelect({ id, value, onChange, onBlur, invalid, describedBy }: FieldSelectProps) {
   const t = useTranslations("fields");
   const tAuth = useTranslations("auth");

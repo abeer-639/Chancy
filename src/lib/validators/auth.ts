@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { JOB_FIELDS } from "@/config/fields";
 
-// Messages are keys under the `validation` namespace; forms translate them.
 const required = { error: "required" };
 
 const email = z.string().trim().min(1, required).pipe(z.email({ error: "email" }));

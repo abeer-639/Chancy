@@ -14,7 +14,6 @@ import type { Application, Job, Locale, User } from "@/types";
 import { ApplicationFavoriteButton } from "./ApplicationFavoriteButton";
 import { StatusBadge } from "./StatusBadge";
 
-// The review dialog loads its code and mounts only after the first click on Review.
 const ReviewApplicationDialog = dynamic(() => import("./ReviewApplicationDialog").then((mod) => mod.ReviewApplicationDialog));
 
 interface CompanyApplicationCardProps {

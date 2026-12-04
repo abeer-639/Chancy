@@ -13,14 +13,9 @@ interface JobCoverProps {
   src?: string;
   field: JobField;
   className?: string;
-  /** Real display width, so next/image can pick a suitable size. */
   sizes?: string;
 }
 
-/**
- * Job image. Uses the job's own image, then job-default.webp, then a gradient with the field icon.
- * Files that do not exist are never requested, so a missing image never causes a 404 or breaks the layout.
- */
 export function JobCover({ src, field, className, sizes = "(min-width: 640px) 224px, 100vw" }: JobCoverProps) {
   const isAvailable = useImageAvailable();
   const [failed, setFailed] = useState<string | null>(null);

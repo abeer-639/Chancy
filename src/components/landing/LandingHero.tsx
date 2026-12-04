@@ -1,4 +1,3 @@
-import { BellRing, Sprout } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { HeroMedia } from "@/components/media/HeroMedia";
 import { Reveal } from "@/components/motion/Reveal";
@@ -6,10 +5,21 @@ import { JOB_FIELDS } from "@/config/fields";
 import { MAX_QUESTIONS, MONTHLY_POINTS } from "@/lib/constants";
 import { HeroActions } from "./LandingActions";
 
+const WAVELENGTH = 350;
+const VIEW_WIDTH = 700;
+
+function wavePath(y: number, amplitude: number) {
+  const half = WAVELENGTH / 2;
+  const control = amplitude * 2;
+  let d = `M0 ${y} Q${half / 2} ${y - control} ${half} ${y}`;
+  for (let x = half * 2; x <= VIEW_WIDTH + WAVELENGTH; x += half) d += ` T${x} ${y}`;
+  return d;
+}
+
 const WAVES = [
-  { d: "M0 70 C120 10 220 130 340 70 S560 10 700 70", opacity: 0.9, delay: "0s" },
-  { d: "M0 105 C120 45 220 165 340 105 S560 45 700 105", opacity: 0.6, delay: "-1.5s" },
-  { d: "M0 140 C120 80 220 200 340 140 S560 80 700 140", opacity: 0.4, delay: "-3s" },
+  { d: wavePath(70, 34), opacity: 0.9, duration: "14s", delay: "0s" },
+  { d: wavePath(105, 30), opacity: 0.6, duration: "19s", delay: "-6s" },
+  { d: wavePath(140, 26), opacity: 0.4, duration: "24s", delay: "-11s" },
 ];
 
 export function LandingHero() {
@@ -30,23 +40,26 @@ export function LandingHero() {
             <stop offset="0" style={{ stopColor: "var(--aurora)" }} />
             <stop offset="1" style={{ stopColor: "var(--nebula)" }} />
           </linearGradient>
+          <mask id="landing-wave-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="700" height="210">
+            {WAVES.map((wave) => (
+              <path
+                key={wave.d}
+                d={wave.d}
+                stroke="white"
+                strokeWidth="3"
+                strokeLinecap="round"
+                opacity={wave.opacity}
+                className="wave-travel"
+                style={{ animationDuration: wave.duration, animationDelay: wave.delay }}
+              />
+            ))}
+          </mask>
         </defs>
-        {WAVES.map((wave) => (
-          <path
-            key={wave.d}
-            d={wave.d}
-            stroke="url(#landing-wave)"
-            strokeWidth="3"
-            strokeLinecap="round"
-            opacity={wave.opacity}
-            className="logo-wave"
-            style={{ animationDelay: wave.delay }}
-          />
-        ))}
+        <rect width="700" height="210" fill="url(#landing-wave)" mask="url(#landing-wave-mask)" />
       </svg>
 
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-24 pt-14 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:pb-32 lg:pt-24">
-        <div className="space-y-8">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-24 pt-14 sm:px-6 lg:pb-32 lg:pt-24">
+        <div className="max-w-3xl space-y-8">
           <Reveal immediate className="space-y-5">
             <h1 className="text-4xl leading-[1.25] font-bold tracking-tight text-glow sm:text-5xl lg:text-6xl">
               {t("heroTitle")}
@@ -66,37 +79,6 @@ export function LandingHero() {
             </ul>
           </Reveal>
         </div>
-
-        {/* A static preview of the real product: a job card and a status notification. */}
-        <Reveal immediate delay={0.18} className="relative mx-auto w-full max-w-sm lg:max-w-none">
-          <div aria-hidden="true">
-            <div className="glass float-soft space-y-4 rounded-3xl p-5">
-              <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1">
-                  <p className="text-lg font-bold">{t("mockJobTitle")}</p>
-                  <p className="text-sm text-muted-foreground">{t("mockJobMeta")}</p>
-                </div>
-                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-[#17393b]">
-                  <Sprout className="size-3.5" />
-                  {t("mockBadge")}
-                </span>
-              </div>
-              <p dir="ltr" className="text-start text-sm font-semibold text-aurora">
-                $800 – $1,500
-              </p>
-            </div>
-
-            <div className="glass -mt-3 me-6 ms-auto flex w-[88%] items-center gap-3 rounded-2xl p-4 shadow-lg">
-              <span className="soft-well grid size-10 shrink-0 place-items-center rounded-xl text-aurora">
-                <BellRing className="size-5" />
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-sm font-semibold">{t("mockNotice")}</p>
-                <p className="text-xs text-muted-foreground">{t("mockNoticeMeta")}</p>
-              </div>
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

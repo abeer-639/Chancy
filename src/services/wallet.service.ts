@@ -7,10 +7,8 @@ import { simulate } from "./simulate";
 
 export interface WithdrawInput {
   userId: string;
-  /** Whole USD. */
   usd: number;
   method: WithdrawMethod;
-  /** Phone number, plus the recipient's name for the transfer offices. */
   account: string;
 }
 
@@ -22,7 +20,6 @@ export function createWalletService({ getState, dispatch }: ServiceContext) {
   };
 
   return {
-    /** Pays the reward of a submitted task into the wallet. Instant and idempotent (the reducer ignores a repeat). */
     creditTask(userId: string, taskId: string, amount: number) {
       dispatch({
         type: "WALLET_CREDIT_TASK",
@@ -34,7 +31,6 @@ export function createWalletService({ getState, dispatch }: ServiceContext) {
       });
     },
 
-    /** Turns wallet dollars into application points: every 1 USD becomes POINTS_PER_USD points. */
     convertToPoints(userId: string, usd: number) {
       return simulate(() => {
         const wallet = seekerWallet(userId);
@@ -51,7 +47,6 @@ export function createWalletService({ getState, dispatch }: ServiceContext) {
       });
     },
 
-    /** Mock withdrawal request. Allowed from MIN_WITHDRAWAL_USD; nothing is really transferred. */
     withdraw({ userId, usd, method, account }: WithdrawInput) {
       return simulate(() => {
         const wallet = seekerWallet(userId);

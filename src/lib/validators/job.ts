@@ -2,7 +2,6 @@ import { z } from "zod";
 import { JOB_FIELDS } from "@/config/fields";
 import { MAX_QUESTIONS } from "@/lib/constants";
 
-// Messages are keys under the `validation` namespace; forms translate them.
 export const MAX_REQUIREMENTS = 10;
 
 const listItem = (max: number) => z.object({ value: z.string().trim().min(1, { error: "required" }).max(max, { error: "tooLong" }) });

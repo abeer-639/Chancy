@@ -16,7 +16,6 @@ import { CompanyApplicationCard } from "./CompanyApplicationCard";
 
 const STATUSES: ApplicationStatus[] = ["pending", "shortlisted", "rejected"];
 
-/** Received applications for a company, filterable by status and job. `?job=<id>` pre-selects a job. */
 export function CompanyApplications({ companyId }: { companyId: string }) {
   const t = useTranslations("received");
   const tStatus = useTranslations("status");

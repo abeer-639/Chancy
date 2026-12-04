@@ -1,5 +1,3 @@
-// Demo catalog for the "Chancy tasks" page. Titles and descriptions live in messages/ar.json under tasks.items.<id>.
-
 export const TASK_CATEGORIES = ["interaction", "rating", "design", "video", "writing", "translation"] as const;
 export type TaskCategory = (typeof TASK_CATEGORIES)[number];
 
@@ -9,7 +7,6 @@ export interface ChancyTask {
   id: string;
   category: TaskCategory;
   platform?: TaskPlatform;
-  /** Demo reward in USD. */
   reward: number;
   minutes: number;
 }

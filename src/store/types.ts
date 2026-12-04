@@ -22,11 +22,9 @@ export interface PersistedState {
 }
 
 export interface AppState extends PersistedState {
-  /** False on the server and until localStorage has been read on the client. */
   hydrated: boolean;
 }
 
-// Ids and timestamps are created by the services so the reducer stays pure.
 export type Action =
   | { type: "HYDRATE"; state: PersistedState }
   | { type: "RESET_DEMO"; state: PersistedState }

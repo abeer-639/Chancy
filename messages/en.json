@@ -297,9 +297,7 @@
   "states": {
     "errorTitle": "Something went wrong",
     "errorDescription": "The content could not be loaded. Please try again in a moment.",
-    "retry": "Try again",
-    "comingSoonTitle": "This section is under construction",
-    "comingSoonDescription": "It will be completed in an upcoming phase."
+    "retry": "Try again"
   },
   "errors": {
     "network": "Could not connect. Please try again.",
@@ -413,11 +411,6 @@
     "factPoints": "{count} application points that renew every month",
     "factFields": "{count} fields of work",
     "factQuestions": "Up to {count} custom questions for each job",
-    "mockJobTitle": "React front-end developer",
-    "mockJobMeta": "Nova Labs",
-    "mockBadge": "For beginners",
-    "mockNotice": "Your application was shortlisted",
-    "mockNoticeMeta": "2 minutes ago",
     "howTitle": "How the platform works",
     "howText": "Three steps from sign-up to your first reply.",
     "steps": {

@@ -12,7 +12,6 @@ export interface ReviewInput {
 
 export function createReviewsService({ getState, dispatch }: ServiceContext) {
   return {
-    /** Adds the signed-in user's rating of the site. One review per user. */
     add({ userId, rating, comment }: ReviewInput) {
       return simulate(() => {
         const state = getState();

@@ -12,7 +12,6 @@ import { formatRelative } from "@/lib/format";
 import type { Application, Job, Locale } from "@/types";
 import { StatusBadge } from "./StatusBadge";
 
-// Dialogs load their code and mount only after the first click on Edit or Delete.
 const DeleteApplicationDialog = dynamic(() => import("./DeleteApplicationDialog").then((mod) => mod.DeleteApplicationDialog));
 const EditApplicationDialog = dynamic(() => import("./EditApplicationDialog").then((mod) => mod.EditApplicationDialog));
 

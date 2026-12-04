@@ -22,7 +22,6 @@ function getSnapshot() {
   }
 }
 
-/** Desktop sidebar visibility (open by default). The choice is remembered in localStorage. */
 export function useSidebarOpen() {
   return useSyncExternalStore(subscribe, getSnapshot, () => true);
 }
@@ -31,7 +30,6 @@ export function setSidebarOpen(open: boolean) {
   try {
     localStorage.setItem(KEY, open ? "open" : "closed");
   } catch {
-    // Storage blocked: the sidebar state just is not remembered.
   }
   window.dispatchEvent(new Event(EVENT));
 }

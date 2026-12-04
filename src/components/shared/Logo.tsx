@@ -11,28 +11,23 @@ interface LogoMarkProps {
   animated?: boolean;
 }
 
-/**
- * Three wavy lines on a stormy-teal tile, like an aurora. The colors are the fixed brand colors (mint leaf to royal gold on
- * stormy teal), not theme tokens, so the logo looks the same in the light and the dark theme. Each line sways out of phase.
- */
 export function LogoMark({ className, animated = true }: LogoMarkProps) {
   const gradientId = useId().replace(/:/g, "");
   const waves = [
     { d: "M3 9 C10 1 16 17 24 9 S38 1 45 9", opacity: 1, delay: "0s" },
     { d: "M3 20 C10 12 16 28 24 20 S38 12 45 20", opacity: 0.85, delay: "-1.5s" },
-    { d: "M3 31 C10 23 16 39 24 31 S38 23 45 31", opacity: 0.65, delay: "-3s" },
+    { d: "M3 31 C10 23 16 39 24 31 S38 23 45 31", opacity: 0.7, delay: "-3s" },
   ];
 
   return (
-    <svg viewBox="0 0 64 56" fill="none" aria-hidden="true" className={cn("h-8 w-auto", className)}>
+    <svg viewBox="0 0 48 40" fill="none" aria-hidden="true" className={cn("h-8 w-auto", className)}>
       <defs>
-        <linearGradient id={gradientId} x1="0" y1="0" x2="48" y2="0" gradientUnits="userSpaceOnUse">
+        <linearGradient id={gradientId} x1="3" y1="0" x2="45" y2="0" gradientUnits="userSpaceOnUse">
           <stop offset="0" style={{ stopColor: "var(--mint-leaf)" }} />
-          <stop offset="1" style={{ stopColor: "var(--royal-gold)" }} />
+          <stop offset="1" style={{ stopColor: "color-mix(in oklab, var(--mint-leaf) 55%, var(--stormy-teal))" }} />
         </linearGradient>
       </defs>
-      <rect width="64" height="56" rx="15" style={{ fill: "var(--stormy-teal)" }} />
-      <g transform="translate(8 8)" stroke={`url(#${gradientId})`} strokeWidth="3" strokeLinecap="round">
+      <g stroke={`url(#${gradientId})`} strokeWidth="3.4" strokeLinecap="round">
         {waves.map((wave) => (
           <path
             key={wave.d}

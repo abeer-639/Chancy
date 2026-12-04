@@ -2,7 +2,7 @@
 
 import { Bell } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useId, useRef, useState } from "react";
+import { Popover } from "radix-ui";
 import { NOTIFICATIONS_LIMIT } from "@/lib/constants";
 import { formatRelative } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -16,28 +16,9 @@ export function NotificationBell() {
   const user = useCurrentUser();
   const { notifications } = useAppState();
   const services = useServices();
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const panelId = useId();
 
   const mine = notifications.filter((n) => n.userId === user?.id).slice(0, NOTIFICATIONS_LIMIT);
   const unread = mine.filter((n) => !n.read).length;
-
-  useEffect(() => {
-    if (!open) return;
-    const onPointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
 
   if (!user) return null;
 
@@ -54,27 +35,30 @@ export function NotificationBell() {
   };
 
   return (
-    <div ref={rootRef} className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-        aria-expanded={open}
-        aria-controls={panelId}
-        aria-label={unread > 0 ? `${t("open")}, ${t("unread", { count: unread })}` : t("open")}
-        className="glass relative grid size-10 place-items-center rounded-xl transition-colors hover:border-aurora/40"
-      >
-        <Bell className="size-[18px]" aria-hidden="true" />
-        {unread > 0 ? (
-          <span className="absolute -end-1 -top-1 grid min-w-5 place-items-center rounded-full bg-aurora px-1 text-[11px] font-bold leading-5 text-obsidian shadow-[0_0_12px_var(--aurora)]">
-            {unread}
-          </span>
-        ) : null}
-      </button>
+    <Popover.Root>
+      <Popover.Trigger asChild>
+        <button
+          type="button"
+          aria-label={unread > 0 ? `${t("open")}, ${t("unread", { count: unread })}` : t("open")}
+          className="glass relative grid size-10 place-items-center rounded-xl transition-colors hover:border-aurora/40"
+        >
+          <Bell className="size-[18px]" aria-hidden="true" />
+          {unread > 0 ? (
+            <span className="absolute -end-1 -top-1 grid min-w-5 place-items-center rounded-full bg-aurora px-1 text-[11px] font-bold leading-5 text-obsidian shadow-[0_0_12px_var(--aurora)]">
+              {unread}
+            </span>
+          ) : null}
+        </button>
+      </Popover.Trigger>
 
-      {open ? (
-        <div
-          id={panelId}
-          className="bg-popover absolute end-0 top-12 z-50 w-72 overflow-hidden rounded-2xl border border-line shadow-2xl shadow-black/20 dark:shadow-black/60"
+      <Popover.Portal>
+        <Popover.Content
+          aria-label={t("title")}
+          side="bottom"
+          align="end"
+          sideOffset={8}
+          collisionPadding={8}
+          className="bg-popover z-[70] w-72 max-w-[calc(100vw-1rem)] overflow-hidden rounded-2xl border border-line shadow-2xl shadow-black/20 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 dark:shadow-black/60"
         >
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <h2 className="text-sm font-semibold">{t("title")}</h2>
@@ -93,7 +77,10 @@ export function NotificationBell() {
               <li className="px-4 py-8 text-center text-sm text-muted-foreground">{t("empty")}</li>
             ) : (
               mine.map((n) => (
-                <li key={n.id} className={cn("border-b border-line/60 px-4 py-3 last:border-b-0", !n.read && "bg-accent")}>
+                <li
+                  key={n.id}
+                  className={cn("border-b border-line/60 px-4 py-3 last:border-b-0", !n.read && "bg-accent")}
+                >
                   <p className="text-sm leading-snug">{describe(n)}</p>
                   <time dateTime={n.createdAt} className="mt-1 block text-xs text-muted-foreground">
                     {formatRelative(n.createdAt, locale)}
@@ -102,8 +89,8 @@ export function NotificationBell() {
               ))
             )}
           </ul>
-        </div>
-      ) : null}
-    </div>
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }

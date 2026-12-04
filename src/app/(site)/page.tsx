@@ -21,7 +21,7 @@ export default async function LandingPage() {
         {t("skip")}
       </a>
       <LandingHeader />
-      <main id="main-content">
+      <main id="main-content" className="overflow-x-clip">
         <LandingHero />
         <HowItWorks />
         <Features />

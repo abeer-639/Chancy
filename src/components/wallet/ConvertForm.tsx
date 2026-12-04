@@ -24,7 +24,6 @@ interface ConvertFormProps {
   points: number;
 }
 
-/** Turns wallet dollars into application points (1 USD = 10 points). */
 export function ConvertForm({ userId, balance, points }: ConvertFormProps) {
   const t = useTranslations("wallet");
   const tv = useTranslations("validation");

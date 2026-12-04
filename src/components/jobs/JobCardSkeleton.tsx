@@ -1,4 +1,3 @@
-/** Placeholder with the same shape as JobCard, so the list doesn't jump when data arrives. */
 export function JobCardSkeleton() {
   return (
     <li aria-hidden="true">

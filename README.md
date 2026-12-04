@@ -1,104 +1,109 @@
 # Chancy
 
-منصة توظيف تجريبية ثنائية المسار (باحث عن عمل / شركة)، عربية افتراضياً (RTL) مع إنكليزية اختيارية (LTR)، ووضع فاتح افتراضي ووضع داكن، **فرونت إند فقط**. صُمّمت كقطعة معرض (Portfolio): لا خادم ولا قاعدة بيانات، والبيانات تجريبية وتُحفظ في `localStorage`.
+Chancy is a prototype of a two-sided job platform that connects job seekers with companies. It was built as a portfolio project and runs entirely in the browser: there is no server and no database, and all data is demonstration data kept in `localStorage`.
 
-**التقنيات:** Next.js 16 (App Router) · TypeScript · Tailwind v4 · Framer Motion · next-intl · react-hook-form + zod · Radix UI (على نمط shadcn) · Playwright.
+A seeker browses jobs and applies using a small monthly allowance of points. Seekers can also complete short paid tasks, whose rewards accumulate in a wallet and can be converted into further points. A company publishes jobs with its own screening questions and reviews the applications it receives. Some positions are reserved for beginners and stay locked for experienced seekers.
 
-## التشغيل
+The interface is in Arabic by default (right-to-left) with English available as an option (left-to-right). It starts in a light theme and offers a dark one.
+
+## Stack
+
+The application uses Next.js 16 with the App Router, TypeScript, and Tailwind CSS 4. Translation is handled by next-intl, animation by Framer Motion, and forms by react-hook-form with zod schemas. The interface components are Radix primitives written in the style of shadcn/ui. Tests are written with Playwright, and accessibility is checked with axe.
+
+## Running the project
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000
+npm run dev
 ```
 
-على ويندوز، إن ظهر خطأ `lightningcss`: احذف `node_modules` و`package-lock.json` و`.next` ثم أعد `npm install`.
+The development server listens on `http://localhost:3000`. On Windows, if `lightningcss` fails to load, delete `node_modules`, `package-lock.json` and `.next`, then run `npm install` again.
 
 ```bash
-npm run build && npm start   # النسخة الإنتاجية
+npm run build && npm start   # production build
 npm run lint
-npm run test:e2e             # اختبارات Playwright (تبني المشروع وتشغّله تلقائياً)
+npm run test:e2e             # end-to-end tests
 ```
 
-## حسابات التجربة (كلمة المرور `demo1234`)
+## Demonstration accounts
 
-| الحساب | الدور | ما يميّزه |
+All three accounts use the password `demo1234` and sign in through the ordinary login form.
+
+| Account | Role | Notes |
 |---|---|---|
-| `seeker@chancy.demo` (ليلى) | باحثة بخبرة | 3 نقاط متبقية، وظائف الناشئين تظهر لها مقفلة |
-| `beginner@chancy.demo` (عمر) | باحث ناشئ | يرى فرص الناشئين مفتوحة |
-| `company@chancy.demo` (Nova Labs) | شركة | اشتراك فعّال، وظائف وطلبات جاهزة |
+| `seeker@chancy.demo` | Experienced seeker | Beginner positions are locked |
+| `beginner@chancy.demo` | Beginner seeker | Beginner positions are open |
+| `company@chancy.demo` | Company (Nova Labs) | Active subscription, existing jobs and applications |
 
-سجّلي الدخول من نموذج `/login` بالبريد وكلمة المرور أعلاه (لا توجد أزرار دخول سريع). زر "إعادة ضبط البيانات التجريبية" في التذييل يعيد كل شيء لحالته الأولى ويمسح تقدّم المهمات المحفوظ.
+The "reset demo data" button in the footer restores the initial state, including saved task progress.
 
-## الصفحات (14)
+## Pages
 
-| المسار | الصفحة | الوصول |
+| Route | Content | Access |
 |---|---|---|
-| `/` | الصفحة التعريفية، وهي الصفحة الرئيسية للجميع: تعرّف بالمنصة ومميزاتها وخدماتها، وللمسجَّل زر يدخله إلى `/jobs` | الكل |
-| `/login` | الدخول وإنشاء الحساب (`?mode=signup` يفتح تبويب إنشاء الحساب) | زائر |
-| `/jobs` | الوظائف: Hero، بحث وفلاتر محفوظة في الرابط، كاردات بدفعات 4 مع Infinite Scroll | مسجَّل |
-| `/jobs/[id]` | تفاصيل الوظيفة | مسجَّل |
-| `/jobs/[id]/apply` | نموذج التقديم (PDF حتى 5MB) | باحث |
-| `/applications` | طلباتي (باحث) / الطلبات المستلمة (شركة) | الكل |
-| `/favorites` | وظائف محفوظة (باحث) / طلبات محفوظة (شركة) | الكل |
-| `/startups` | فرص الناشئين | الكل |
-| `/company/new-job` | إضافة وظيفة (يتطلب اشتراكاً) | شركة |
-| `/company/my-jobs` | وظائفي | شركة |
-| `/profile` | الملف الشخصي | الكل |
-| `/tasks` | مهمات Chancy: مهمات قصيرة (تفاعل، تقييم، تصميم، مونتاج، كتابة، ترجمة)، تقدّمك محفوظ في المتصفح | باحث |
-| `/wallet` | المحفظة: مكافآت المهمات بالدولار، تحويل كل 1 دولار إلى 10 نقاط تقديم، وسحب من 10 دولارات (شام كاش، سيرياتيل كاش، مكتب الهرم، مكتب الفؤاد، شركة شخاشيرو) | باحث |
-| `/contact` | تواصل معنا (نموذج تجريبي) | الكل |
+| `/` | Landing page, the home page for everyone | all |
+| `/login` | Sign in and sign up | visitors |
+| `/jobs` | Job list with search, filters kept in the URL, and infinite scroll | signed in |
+| `/jobs/[id]`, `/jobs/[id]/apply` | Job details and application form | signed in / seekers |
+| `/applications` | Own applications (seeker) or received applications (company) | signed in |
+| `/favorites` | Saved jobs or saved applications | signed in |
+| `/startups` | Positions for beginners | signed in |
+| `/tasks` | Short tasks with monetary rewards | seekers |
+| `/wallet` | Balance, conversion to points, withdrawal requests | seekers |
+| `/profile` | Profile | signed in |
+| `/contact` | Contact form (demonstration only) | all |
+| `/company/new-job`, `/company/my-jobs` | Publishing and managing jobs | companies |
 
-## قرارات التصميم
+## Design decisions
 
-- **بلا خلفية:** الحالة في Context + `useReducer` وتُحفظ في `localStorage`. طبقة `src/services/` تحاكي الشبكة (400–900ms) والأخطاء، فتستطيع تجربة `?simulateError=1` لرؤية حالات الخطأ.
-- **الجلسة:** الـ role في cookie عادي يقرؤه `src/proxy.ts` لحماية المسارات. هذه حماية للعرض فقط، فالـ cookie يُكتب من العميل.
-- **اللغة:** العربية هي الافتراضية والإنكليزية اختيارية بزر تبديل (الشريط الجانبي، الصفحة التعريفية، صفحة الدخول). الاختيار يُحفظ في cookie باسم `locale` ويقرؤه `src/i18n/request.ts` على الخادم فتتغير `lang` و`dir` للصفحة. النصوص في `messages/ar.json` و`messages/en.json` (نفس المفاتيح)، وخصائص Tailwind المنطقية (`ms-*` `ps-*` `start-*`). بيانات الوظائف والحسابات التجريبية عربية في الحالتين لأنها محتوى مستخدمين وليست نصوص واجهة.
-- **الثيم:** فاتح افتراضياً، والداكن يُحفظ في `localStorage` بالمفتاح `chancy:theme:v2` (رُفع الإصدار ليُهمَل أي اختيار داكن قديم)؛ الألوان الثلاثة (`--stormy-teal` `--mint-leaf` `--royal-gold`) معرّفة في `globals.css`.
-- **الفلاتر في الرابط:** `?q=` و`field=` و`salaryMin=` و`salaryMax=` على `/jobs` و`/startups` (`src/hooks/useJobFilterParams.ts`). الكتابة تحدّث الرابط بـ `replace` بعد مهلة قصيرة، واختيار المجال وإعادة الضبط يضيفان خطوة في سجل المتصفح بـ `push` فيعمل زر الرجوع. قيم الرابط غير الصالحة تُتجاهل.
-- **الصفحة التعريفية:** `/` هي الصفحة الرئيسية للجميع ولا يُعاد توجيه المسجَّل منها (يظهر له زر "ادخل إلى الوظائف")، والشعار في الشريط الجانبي يعود إليها. باقي الصفحات تتطلب تسجيل دخول، والمسجَّل الذي يفتح `/login` يُوجَّه إلى `/jobs`.
-- **الطبقات اللونية:** ثلاث طبقات: الصفحة (`--obsidian`) هي الأدنى، والبطاقات (`glass`) أفتح منها بقليل، والقوائم المنبثقة والنوافذ (`--surface-raised`) فوقهما. القيم في `globals.css` لكل ثيم.
-- **الشعار:** هوية واحدة في الوضعين: ثلاثة خطوط متموجة بتدرّج `--mint-leaf` إلى `--royal-gold` على مربع `--stormy-teal` (ألوان ثابتة وليست رموز ثيم).
-- **الحركة:** `Reveal` للظهور عند التمرير، و`StaggerList`/`StaggerItem` للقوائم، وأداة `lift` لرفع البطاقة عند المرور، ودخول متدرّج في الـ Hero والشريط الجانبي. كلها تحترم `prefers-reduced-motion`.
-- **المحفظة:** رصيدها بالدولار (أعداد صحيحة) داخل المخزن في `user.wallet`، فتُحفظ مع باقي البيانات. تُضاف مكافأة كل مهمة سُلِّمت مرة واحدة فقط (`TaskRewardSync` في `AppShell` مع حماية في الـ reducer). كل 1 دولار = 10 نقاط تقديم (`POINTS_PER_USD`)، والسحب من 10 دولارات (`MIN_WITHDRAWAL_USD`) وهو طلب شكلي بحالة "قيد المعالجة" لا ينقل مالاً. التجديد الشهري للنقاط يرفع الرصيد إلى 5 فقط ولا يحذف نقاط المحفظة.
-- **تقييم الموقع:** زر "قيّم الموقع" في التذييل يفتح نافذة بخمس نجوم وتعليق اختياري، ويكتب عبر `services.reviews` في الـ action الموجود `ADD_REVIEW` دون تعديل الـ reducer. تقييم واحد لكل مستخدم.
-- **الأداء:** `LazyMotion` مع مكوّنات `m.*` (ميزات الحركة تُحمَّل في chunk مستقل)، ونوافذ التعديل والحذف والمراجعة تُحمَّل وتُركَّب عند أول فتح فقط، وصور الوظائف بـ `next/image`.
-- **الصور والفيديو:** لا يُطلب أي ملف من `public/images` قبل وجوده فعلاً (القائمة تُقرأ في `layout.tsx` عبر `src/lib/available-images.ts`)، فلا توجد أخطاء 404 والمجلدات فارغة. أضيفي الملفات ثم أعيدي تشغيل `npm run dev` أو البناء. لتفعيل فيديو الـ Hero: أضيفي `hero-loop.mp4` ثم `videoEnabled: true` في `src/config/hero.ts`.
-- **السايد بار:** على الشاشات الكبيرة يُخفى ويُظهر بزر (يُحفظ الاختيار): زر الإغلاق وزر الفتح في المكان نفسه تماماً (حافة البداية: يمين في العربية ويسار في الإنكليزية، وعلى الارتفاع نفسه)، فلا ينتقل الزر عند الفتح والإغلاق. على الجوال يُفتح كدرج وزر الإغلاق في صف الأزرار بجانب الجرس.
-- **النقاط:** 5 نقاط شهرياً، التقديم يخصم نقطة، تعديل الطلب مجاني، حذف الطلب لا يُرجع النقطة، والتجديد بمقارنة `periodKey` بدون Cron.
-- **الناشئون:** وظائفهم تظهر مقفلة للباحث ذي الخبرة في كل مكان (الرئيسية، الناشئين، التفاصيل، التقديم).
-- **الدفع (شكلي):** نشر الوظيفة يتطلب اشتراكاً 29 USD شهرياً. إن لم يكن الاشتراك فعّالاً تظهر نافذة دفع بـ QR تجريبي، ويظهر السعر قبل وبعد الخصم عند إدخال كود (`STARTUP20` بـ 20%، `WELCOME10` بـ 10%). لا يُخصم أي مبلغ.
-- **السيرة والصور:** لا رفع حقيقي. السيرة يُحفظ اسمها فقط بعد التحقق من النوع والحجم، وصور الوظائف والحسابات تُصغَّر وتُحفظ كـ data URL.
-- **الصور الثابتة:** لا placeholders. المجلدات في `public/images/*` فارغة مع README بالأسماء المتوقعة، وإن غابت الملفات يظهر تدرّج لوني بدل الصورة.
+**State and persistence.** Application state lives in a React context driven by `useReducer` and is written to `localStorage` after each change. The modules in `src/services` imitate a network layer by adding a delay of 400 to 900 milliseconds and, when `?simulateError=1` is appended to a URL, by returning errors. As a result the components are written as they would be against a real API, which should make a later move to a backend less invasive.
 
-## بنية المشروع
+**Route protection.** `src/proxy.ts` reads a cookie that stores the user's role and redirects accordingly. Because the cookie is written by the client, this protects the interface only and is not a security measure.
 
-انظر `STRUCTURE.md` للتفاصيل، وملفات `PHASE-*.md` لما أُنجز في كل مرحلة. باختصار:
+**Language and direction.** The chosen language is stored in a cookie named `locale`. It is read on the server in `src/i18n/request.ts`, so the `lang` and `dir` attributes of the page are correct on first render. Both message files, `messages/ar.json` and `messages/en.json`, contain the same keys. The sample jobs and accounts remain in Arabic in both languages, since they stand for user content and not for interface text.
+
+**Theme.** The light theme is the default. A dark choice is stored under the key `chancy:theme:v2`; the version suffix exists so that an older stored preference is ignored. The three brand colors (`--stormy-teal`, `--mint-leaf`, `--royal-gold`) are defined in `globals.css`.
+
+**Filters in the URL.** Search text, field and salary range are kept in the query string (`q`, `field`, `salaryMin`, `salaryMax`). Typing updates the URL with `replace` after a short pause, while choosing a field or resetting adds a history entry, so the back button behaves as one would expect. Unknown values are ignored.
+
+**Points.** A seeker receives five points each month. Applying costs one point, editing an application is free, and deleting one does not return the point. Renewal compares a stored period key with the current month, so no scheduled job is needed. Renewal raises the balance to five at minimum and never removes points obtained by converting wallet money.
+
+**Wallet.** Balances are stored in whole US dollars inside the user record. One dollar converts to ten points. Withdrawals require at least ten dollars and offer five methods (Sham Cash, Syriatel Cash, and three money-transfer services). A withdrawal request is only recorded with the status "processing"; no money moves. The reward for a task is added once, and the reducer enforces this.
+
+**Subscription.** Publishing a job requires a subscription of 29 USD per month. Payment is simulated with a QR code, and the codes `STARTUP20` and `WELCOME10` give discounts of 20% and 10%.
+
+**Motion.** Framer Motion is loaded through `LazyMotion` so that its features arrive in a separate chunk. Content fades in on scroll, the feature cards enter from alternating sides, and the lines at the top of the landing page drift like waves. All of this stops when the user's system requests reduced motion.
+
+**Images.** The folders under `public/images` are intentionally empty. Each contains a README listing the expected file names, and a gradient is shown wherever an image is missing. To enable the hero video, place `hero-loop.mp4` in `public/images/hero` and set `videoEnabled` to `true` in `src/config/hero.ts`.
+
+## Structure
 
 ```
-src/app/(app)/        الصفحات (تلتف حول AppShell)
-src/components/       ui · layout · shared · landing · auth · jobs · applications · company · profile · tasks · wallet · contact · reviews · media · motion
-src/services/         طبقة تحاكي الشبكة (jobs, applications, favorites, auth, discount, reviews, contact, storage...)
-src/store/            Context + reducer + persist
-src/lib/validators/   مخططات zod (رسائلها مفاتيح تُترجم)
-messages/             ar.json · en.json
-e2e/                  اختبارات Playwright
+src/app/          pages and layouts
+src/components/   components, grouped by page or purpose
+src/services/     simulated network layer
+src/store/        state, reducer and persistence
+src/lib/          constants, helpers and zod schemas
+messages/         ar.json and en.json
+e2e/              Playwright tests
 ```
 
-## الاختبارات والجودة
+## Testing
 
-- **E2E (Playwright):** الصفحة التعريفية والدخول وحماية المسارات، رحلة الباحث (تحميل بدفعات، بحث، قفل الناشئين، المفضلة، التقديم والتعديل والحذف، الملف الشخصي)، رحلة الشركة (نشر وتعديل وإغلاق وحذف، مراجعة طلب، الدفع بخصم الناشئين)، والفلاتر في الرابط، والمهمات، والمحفظة (مكافأة، تحويل إلى نقاط، سحب)، وتبديل اللغة، وثبات هوية الشعار، وتواصل معنا، وتقييم الموقع، وإخفاء السايد بار وثبات مكان زري الإغلاق والفتح، وتداخل أزرار الدرج، وحفظ الثيم، وغياب التمرير الأفقي على الجوال.
-- **الإتاحة:** `e2e/a11y.spec.ts` يفحص الصفحات بـ axe (WCAG A/AA) ويفشل عند أي مخالفة serious أو critical.
-- **Lighthouse (صفحة الدخول، نسخة إنتاجية، على جهاز اختبار بطيء):** الإتاحة 100، أفضل الممارسات 100، SEO 100، والأداء بين 61 و79 على محاكاة الجوال (تفاوتت بين تشغيلين) و85 على سطح المكتب. الأداء متأثر بحجم JavaScript الأولي، وأرقامه تتفاوت حسب الجهاز. شغّله على جهازك للقياس الحقيقي:
+`npm run test:e2e` builds the project, serves it, and runs 63 tests. They cover sign-in and route protection, the seeker and company journeys, URL filters, tasks and the wallet, language switching, the sidebar on desktop and mobile, and the absence of horizontal scrolling on small screens. A separate file, `e2e/a11y.spec.ts`, runs axe against most pages and fails on serious or critical violations.
+
+To use an installed Chrome instead of downloading Playwright's browser, set the path first:
 
 ```bash
-npm run build && npm start
-npx lighthouse http://localhost:3000/login --view
+PW_CHROMIUM_PATH="C:\Program Files\Google\Chrome\Application\chrome.exe" npm run test:e2e
 ```
 
-لتشغيل Playwright بمتصفح مثبّت مسبقاً: `PW_CHROMIUM_PATH=/path/to/chromium npm run test:e2e`.
+On a slow machine, adding `--workers=1` avoids most timeouts.
 
-## حدود معروفة
+## Known limitations
 
-- حماية المسارات للعرض فقط (الـ cookie يُكتب من العميل).
-- شارة Next.js في وضع التطوير قد تغطي جزءاً من زر "إعادة ضبط البيانات التجريبية"، وتختفي في النسخة المبنية.
-- لم يُجرَّب المشروع على ويندوز، والمعاينة البصرية تمت في Chromium فقط.
+- Data is stored only in the browser, so it is lost when the browser is changed or its storage is cleared.
+- A task reward is credited as soon as "submit task" is pressed, with no review step. This is acceptable for a demonstration and would not be for a real product.
+- The CV builder is announced on the landing page as "coming soon" and has not been built.
+- Files are not uploaded anywhere. For a CV only the file name is kept, and images are resized and stored in the browser.
+- In development mode the Next.js indicator can cover part of the reset button; it does not appear in a production build.

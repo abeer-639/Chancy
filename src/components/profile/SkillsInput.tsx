@@ -12,7 +12,6 @@ interface SkillsInputProps {
   onChange: (skills: string[]) => void;
 }
 
-/** Chips input: Enter or comma adds a skill, the x button removes one. */
 export function SkillsInput({ id, value, onChange }: SkillsInputProps) {
   const t = useTranslations("profile");
   const [draft, setDraft] = useState("");

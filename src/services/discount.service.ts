@@ -12,7 +12,6 @@ export interface PriceQuote {
 
 export function createDiscountService({ getState }: ServiceContext) {
   return {
-    /** Returns the price before and after the code. Throws `invalid_discount` for unknown codes. */
     quote(code?: string) {
       return simulate<PriceQuote>(() => {
         const base = SUBSCRIPTION_PRICE_USD;

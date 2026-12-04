@@ -12,7 +12,6 @@ export function PasswordInput(props: Omit<React.ComponentProps<typeof Input>, "t
   const Icon = visible ? EyeOff : Eye;
 
   return (
-    // The wrapper shares the input's direction so the toggle sits on the same side as the padding.
     <div className="relative" dir={props.dir}>
       <Input {...props} type={visible ? "text" : "password"} className={cn("pe-11", props.className)} />
       <button

@@ -1,16 +1,13 @@
 import { z } from "zod";
 import { MIN_WITHDRAWAL_USD } from "@/lib/constants";
 
-// Messages are keys under the `validation` namespace; forms translate them.
 export const WITHDRAW_METHODS = ["shamcash", "syriatel", "alharam", "alfouad", "shakhashiro"] as const;
 export type WithdrawMethodKey = (typeof WITHDRAW_METHODS)[number];
 
-/** The transfer offices also need the recipient's full name; the two cash wallets only need a phone number. */
 export const OFFICE_METHODS: readonly WithdrawMethodKey[] = ["alharam", "alfouad", "shakhashiro"];
 
 const PHONE = /^\+?[0-9][0-9\s-]{7,14}$/;
 
-/** The amount is typed as text; whole dollars only, because task rewards and the 10-points-per-dollar rate are whole numbers. */
 function checkAmount(value: string, min: number, max: number, ctx: z.RefinementCtx, minMessage: string) {
   const amount = Number(value);
   if (!value || !Number.isInteger(amount) || amount < 1) {

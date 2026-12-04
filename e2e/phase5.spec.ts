@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { loginAs } from "./helpers";
+import { loginAs, settledBox } from "./helpers";
 
 test.describe("filters in the URL", () => {
   test("search and field are written to the URL, survive a reload, and follow the back button", async ({ page }) => {
@@ -96,12 +96,11 @@ test.describe("layout controls", () => {
     await loginAs(page, "seeker");
     const close = page.getByRole("button", { name: "إخفاء القائمة الجانبية" });
     await expect(close).toBeVisible();
-    const closeBox = await close.boundingBox();
+    const closeBox = await settledBox(page, close);
     await close.click();
     const open = page.getByRole("button", { name: "إظهار القائمة الجانبية" });
     await expect(open).toBeVisible();
-    const openBox = await open.boundingBox();
-    // The button must not jump to the other side or another height when the sidebar toggles.
+    const openBox = await settledBox(page, open);
     expect(Math.abs(closeBox!.x - openBox!.x)).toBeLessThanOrEqual(2);
     expect(Math.abs(closeBox!.y - openBox!.y)).toBeLessThanOrEqual(2);
   });

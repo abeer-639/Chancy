@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { JOB_FIELDS } from "@/config/fields";
 
-// Messages are keys under the `validation` namespace; forms translate them.
 export const MAX_SKILLS = 12;
 export const COMPANY_SIZES = ["1-10", "11-50", "51-200", "200+"] as const;
 

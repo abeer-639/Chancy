@@ -28,7 +28,6 @@ const ServicesContext = createContext<Services | null>(null);
 export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(appReducer, undefined, () => createInitialState(createSeedState()));
 
-  // Services read the latest state through this holder instead of closing over a stale render.
   const [holder] = useState(() => new StateHolder(state));
   useEffect(() => {
     holder.set(state);
@@ -36,12 +35,10 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
 
   const services = useMemo(() => createServices({ getState: () => holder.get(), dispatch }), [holder]);
 
-  // 1) Read localStorage once, on the client only.
   useEffect(() => {
     dispatch({ type: "HYDRATE", state: loadPersisted() ?? createSeedState() });
   }, []);
 
-  // 2) Persist every change after hydration.
   useEffect(() => {
     if (!state.hydrated) return;
     const { hydrated, ...data } = state;
@@ -49,7 +46,6 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     savePersisted(data);
   }, [state]);
 
-  // 3) Keep the role cookie in sync with the restored session (read by proxy.ts).
   const sessionUserId = state.sessionUserId;
   const hydrated = state.hydrated;
   useEffect(() => {
@@ -58,7 +54,6 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     if (role) setCookie(ROLE_COOKIE, role);
   }, [hydrated, sessionUserId, holder]);
 
-  // 4) Renew monthly points when the month changes (on load, login and tab focus). No cron needed.
   useEffect(() => {
     if (!hydrated || !sessionUserId) return;
     const sync = () =>
@@ -88,7 +83,6 @@ export function useAppState() {
   return value;
 }
 
-/** Stable reference: components that only call services never re-render on state changes. */
 export function useServices() {
   const value = useContext(ServicesContext);
   if (!value) throw new Error("useServices must be used inside AppStoreProvider");

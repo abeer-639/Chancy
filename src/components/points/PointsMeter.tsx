@@ -20,7 +20,6 @@ export function PointsMeter({ className }: { className?: string }) {
   const balance = user.points.balance;
   const ratio = Math.min(balance / MONTHLY_POINTS, 1);
   const empty = balance === 0;
-  // Points added from the wallet can lift the balance above the monthly amount.
   const bonus = Math.max(balance - MONTHLY_POINTS, 0);
   const renewal = formatDate(getNextPeriodStart().toISOString(), locale);
 

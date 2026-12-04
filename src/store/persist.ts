@@ -22,6 +22,5 @@ export function savePersisted(data: PersistedState) {
     const envelope: Envelope = { version: SCHEMA_VERSION, data };
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(envelope));
   } catch {
-    // Storage can be full or blocked; the demo keeps working in memory.
   }
 }

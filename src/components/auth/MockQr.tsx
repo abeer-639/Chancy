@@ -2,7 +2,6 @@ import { cn } from "@/lib/utils";
 
 const SIZE = 25;
 
-// Deterministic pseudo-random modules: this is a decorative mock, not a scannable code.
 function buildModules(seed: number) {
   let state = seed;
   const next = () => {

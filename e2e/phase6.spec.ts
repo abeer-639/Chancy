@@ -37,11 +37,11 @@ async function loginEnglish(page: import("@playwright/test").Page) {
 test.describe("logo", () => {
   test("the logo has the same colors in the light and the dark theme", async ({ page }) => {
     await page.goto("/");
-    const tile = page.locator("header svg rect").first();
-    const light = await tile.evaluate((el) => getComputedStyle(el).fill);
+    const stop = page.locator("header svg stop").first();
+    const light = await stop.evaluate((el) => getComputedStyle(el).stopColor);
     await page.getByRole("button", { name: "الوضع الداكن" }).first().click();
     await expect(page.locator("html")).toHaveClass(/dark/);
-    const dark = await tile.evaluate((el) => getComputedStyle(el).fill);
+    const dark = await stop.evaluate((el) => getComputedStyle(el).stopColor);
     expect(dark).toBe(light);
   });
 });
@@ -63,7 +63,6 @@ test.describe("wallet", () => {
   test("task rewards fill the wallet, convert to points, and can be withdrawn from 10 USD", async ({ page }) => {
     await loginAs(page, "seeker");
 
-    // The design task pays $15.
     await page.goto("/tasks");
     const card = page.locator("li", { hasText: "صمّم بوستراً لإعلان وظيفة" });
     await card.getByRole("button", { name: "ابدأ المهمة" }).click();
@@ -74,7 +73,6 @@ test.describe("wallet", () => {
     const balance = page.getByRole("region", { name: "رصيد المحفظة" });
     await expect(balance).toContainText("$15");
 
-    // $2 becomes 20 application points (the seeker started with 3).
     const convert = page.getByRole("region", { name: "تحويل إلى نقاط تقديم" });
     await page.getByLabel("المبلغ بالدولار").fill("2");
     await expect(convert).toContainText("ستُضاف 20 نقطة");
@@ -83,7 +81,6 @@ test.describe("wallet", () => {
     await expect(balance).toContainText("$13");
     await expect(convert).toContainText("23");
 
-    // Withdrawals start at $10.
     await page.getByRole("button", { name: "سحب الرصيد" }).click();
     await page.getByRole("combobox", { name: "طريقة السحب" }).click();
     await page.getByRole("option", { name: "شام كاش" }).click();
@@ -103,7 +100,6 @@ test.describe("wallet", () => {
   test("a transfer office asks for the recipient's name", async ({ page }) => {
     await loginAs(page, "seeker");
     await page.goto("/tasks");
-    // The design task pays $15, enough to reach the $10 minimum.
     const card = page.locator("li", { hasText: "صمّم بوستراً لإعلان وظيفة" });
     await card.getByRole("button", { name: "ابدأ المهمة" }).click();
     await card.getByRole("button", { name: "سلّمت المهمة" }).click();
@@ -114,5 +110,31 @@ test.describe("wallet", () => {
     await expect(page.getByLabel("اسم المستلم الكامل")).toBeVisible();
     await page.getByRole("button", { name: "إرسال طلب السحب" }).click();
     await expect(page.getByRole("alert").first()).toBeVisible();
+  });
+});
+
+test.describe("notifications panel", () => {
+  async function expectPanelOnScreen(page: import("@playwright/test").Page) {
+    const panel = page.getByRole("dialog", { name: "الإشعارات" });
+    await expect(panel).toBeVisible();
+    const box = await panel.boundingBox();
+    const viewport = page.viewportSize()!;
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width);
+    expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height);
+  }
+
+  test("opens fully inside the screen on desktop", async ({ page }) => {
+    await loginAs(page, "seeker");
+    await page.getByRole("button", { name: /فتح الإشعارات/ }).click();
+    await expectPanelOnScreen(page);
+  });
+
+  test("opens fully inside the screen on a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await loginAs(page, "seeker");
+    await page.getByRole("button", { name: "فتح القائمة" }).click();
+    await page.getByRole("button", { name: /فتح الإشعارات/ }).click();
+    await expectPanelOnScreen(page);
   });
 });

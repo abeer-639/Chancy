@@ -67,12 +67,9 @@ const NAV: Record<Role, NavItem[]> = {
 };
 
 interface SidebarProps {
-  /** Distinguishes the desktop and drawer copies so their active pills animate independently. */
   variant: "desktop" | "drawer";
   onNavigate?: () => void;
-  /** Desktop only: hides the sidebar. */
   onCollapse?: () => void;
-  /** Drawer only: closes the drawer. Sits in the top row next to the bell, so the two never overlap. */
   onClose?: () => void;
   closeRef?: React.Ref<HTMLButtonElement>;
 }
@@ -103,13 +100,17 @@ export function Sidebar({ variant, onNavigate, onCollapse, onClose, closeRef }: 
   };
 
   return (
-    <div className={cn("flex h-full flex-col gap-6", variant === "desktop" ? "px-5 pb-5 pt-2.5" : "p-5")}>
-      <div className="flex items-center justify-between gap-2">
+    <div className="flex h-full flex-col gap-6 px-5 pb-5 pt-2.5">
+      <div className="flex h-9 items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
-          {/* Desktop: this button sits exactly where the open button is in the top bar (same edge, same height), so it never jumps. */}
           {onCollapse ? (
             <button type="button" onClick={onCollapse} aria-label={t("collapseSidebar")} className={iconButton}>
               <PanelRightClose className="size-[18px] ltr:-scale-x-100" aria-hidden="true" />
+            </button>
+          ) : null}
+          {onClose ? (
+            <button ref={closeRef} type="button" onClick={onClose} aria-label={t("closeMenu")} className={iconButton}>
+              <X className="size-5" aria-hidden="true" />
             </button>
           ) : null}
           <Link href="/" onClick={onNavigate} className="rounded-lg">
@@ -118,11 +119,6 @@ export function Sidebar({ variant, onNavigate, onCollapse, onClose, closeRef }: 
         </div>
         <div className="flex items-center gap-1">
           <NotificationBell />
-          {onClose ? (
-            <button ref={closeRef} type="button" onClick={onClose} aria-label={t("closeMenu")} className={iconButton}>
-              <X className="size-5" aria-hidden="true" />
-            </button>
-          ) : null}
         </div>
       </div>
 

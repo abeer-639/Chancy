@@ -16,11 +16,6 @@ interface MoreState {
   kind: "loading" | "failed";
 }
 
-/**
- * Loads jobs 4 at a time. `jobs.list(filters, page)` returns everything up to `page`,
- * so each response simply replaces the previous one (no duplicates to merge).
- * Results are tagged with a key built from the filters, so a slow response for old filters is ignored.
- */
 export function useInfiniteJobs({ query, field, minSalary, maxSalary, beginnerOnly }: JobFilters) {
   const { jobs } = useServices();
   const [attempt, setAttempt] = useState(0);

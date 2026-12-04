@@ -8,7 +8,6 @@ export async function generateMetadata() {
 }
 
 export default function ApplicationsPage() {
-  // useSearchParams (for ?job=<id>) needs a Suspense boundary.
   return (
     <Suspense>
       <ApplicationsView />
