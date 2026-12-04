@@ -10,6 +10,8 @@ The interface is in Arabic by default (right-to-left) with English available as 
 
 The application uses Next.js 16 with the App Router, TypeScript, and Tailwind CSS 4. Translation is handled by next-intl, animation by Framer Motion, and forms by react-hook-form with zod schemas. The interface components are Radix primitives written in the style of shadcn/ui. Tests are written with Playwright, and accessibility is checked with axe.
 
+## Live Demo : https://chancyjob.vercel.app/
+
 ## Running the project
 
 ```bash
